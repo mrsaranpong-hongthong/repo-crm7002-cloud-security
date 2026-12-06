@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM 7002 สรุป Lecture 9–15 ก่อนสอบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: blueprint-paper study desk. Left rail of units, one working column. Plane colors carry meaning: management=amber, control=blue, data=green. */
+:root{
+  --bg:#f3f4ef;--panel:#ffffff;--ink:#16222b;--muted:#5b6872;--line:#d7dbd2;--accent:#0b6e6a;--accent-ink:#ffffff;--soft:#e3efec;
+  --mgmt:#b45309;--mgmt-bg:#fdf0dc;--ctrl:#1d5fc4;--ctrl-bg:#e3edfb;--data:#17803d;--data-bg:#e1f3e7;
+  --ok:#17803d;--ok-bg:#e1f3e7;--bad:#b3261e;--bad-bg:#fbe5e3;--warn:#8a5a00;
+  --display:"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;--body:"Noto Sans Thai","IBM Plex Sans Thai",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171c;--panel:#17222a;--ink:#e6edf0;--muted:#9bacb5;--line:#2a3a44;--accent:#4fc3bb;--accent-ink:#062624;--soft:#173532;
+  --mgmt:#f2a65a;--mgmt-bg:#3a2a14;--ctrl:#7db0ff;--ctrl-bg:#16284a;--data:#5fd48a;--data-bg:#12301d;
+  --ok:#5fd48a;--ok-bg:#12301d;--bad:#ff8a80;--bad-bg:#3a1714;--warn:#f2c36b;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f171c;--panel:#17222a;--ink:#e6edf0;--muted:#9bacb5;--line:#2a3a44;--accent:#4fc3bb;--accent-ink:#062624;--soft:#173532;
+  --mgmt:#f2a65a;--mgmt-bg:#3a2a14;--ctrl:#7db0ff;--ctrl-bg:#16284a;--data:#5fd48a;--data-bg:#12301d;
+  --ok:#5fd48a;--ok-bg:#12301d;--bad:#ff8a80;--bad-bg:#3a1714;--warn:#f2c36b;color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body);}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:1.9rem}h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:.5em 0}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+.brand{font:700 1rem var(--display);margin-right:12px}
+.brand small{display:block;font:400 .72rem var(--body);color:var(--muted)}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap}
+.topbar nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.92rem;border:1px solid transparent}
+.topbar nav a:hover{background:var(--soft)}
+.topbar nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-block;font:500 .75rem var(--mono);padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);margin-right:4px}
+.chip.m{background:var(--mgmt-bg);color:var(--mgmt)}.chip.c{background:var(--ctrl-bg);color:var(--ctrl)}.chip.d{background:var(--data-bg);color:var(--data)}
+.slide-ref{font:500 .78rem var(--mono);color:var(--muted)}
+.muted{color:var(--muted)}
+.lesson{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:800px){.lesson{grid-template-columns:1fr}}
+.rail{position:sticky;top:64px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media (max-width:800px){.rail{position:static}}
+.rail h3{font-size:.95rem;padding:4px 8px}
+.rail button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;line-height:1.35;font-size:.92rem}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.rail .n{font:600 .8rem var(--mono);min-width:22px}
+.rail .done::after{content:"✓";margin-left:auto}
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.callout b.t{display:block;font:600 .8rem var(--mono);color:var(--accent);letter-spacing:.02em;margin-bottom:2px}
+.callout.warn{border-color:var(--mgmt);background:var(--mgmt-bg)}.callout.warn b.t{color:var(--mgmt)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:600 .8rem var(--mono);color:var(--muted)}
+.scroll{overflow-x:auto}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;background:var(--panel)}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q .qh{font-weight:600}
+.exp{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.bar.post>i{background:var(--data)}
+.stat{font:700 2.2rem var(--display);line-height:1.1}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.sticky-prog{position:sticky;top:56px;z-index:4;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.lab{border:1px dashed var(--accent);border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--panel)}
+.lab>h3{display:flex;gap:8px;align-items:center}
+.lab>h3::before{content:"LAB";font:600 .7rem var(--mono);background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:5px 11px;border-right:1px solid var(--line);font-size:.85rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed="true"].m{background:var(--mgmt);color:#fff}.seg button[aria-pressed="true"].c{background:var(--ctrl);color:#fff}.seg button[aria-pressed="true"].d{background:var(--data);color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .grow{flex:1 1 260px}
+.fb{font-size:.85rem;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.stack{display:flex;flex-direction:column;gap:6px}
+.layer{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);text-align:left;width:100%}
+.layer[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+label.tg{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.node{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel);font-size:.88rem}
+.bd{border:1px dashed var(--bad);color:var(--bad);background:var(--bad-bg);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
+.bd[aria-pressed="true"]{background:var(--bad);color:var(--accent-ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:800px){.hero{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.steps li::before{content:counter(s);font:600 .85rem var(--mono);background:var(--accent);color:var(--accent-ink);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none;margin-top:3px}
+.cmp{display:grid;grid-template-columns:150px 1fr 1fr 60px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+@media (max-width:640px){.cmp{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.topbar nav{flex:1}
+.page[hidden]{display:none}
+.unit .uh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.unit .uh h3{margin:0;display:flex;gap:8px;align-items:center}
+.unit .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.obj{margin:.6em 0;padding-left:1.2em;color:var(--muted);font-size:.92rem}
+.read[aria-pressed="true"]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.one{border-left:4px solid var(--accent)}
+.one li{margin:.35em 0}
+.tile{display:block;text-decoration:none;color:inherit}.tile:hover{border-color:var(--accent)}
+.tile h3{margin:.2em 0}
+.pager{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.count{font:700 2.4rem var(--display);line-height:1;color:var(--accent)}
+.hero-card{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:20px 22px}
+.hero-card .count{color:var(--accent-ink)}
+.chip{margin-bottom:3px}
+.note{font-size:.85rem;color:var(--muted)}
+footer.f{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.search{margin:12px 0}
+.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+mark{background:#ffe58a;color:#000}
+@media print{.topbar,.pager,.read,.search{display:none}.page[hidden]{display:block!important}}
+</style></head>
+<body>
+<header class="topbar"><div class="brand">CRM 7002<small>สรุป Lecture 9–15 ก่อนสอบ</small></div>
+<nav aria-label="เมนู"><a href="#home" data-p="home">หน้าแรก</a><a href="#l9" data-p="l9">L9</a><a href="#l10" data-p="l10">L10</a><a href="#l11" data-p="l11">L11</a><a href="#l12" data-p="l12">L12</a><a href="#l13" data-p="l13">L13</a><a href="#l14" data-p="l14">L14</a><a href="#l15" data-p="l15">L15</a><a href="#exam" data-p="exam">แนวข้อสอบ</a></nav></header>
+<main class="wrap">
+<section class="page" id="p-home" hidden>
+ <div class="hero"><div>
+  <h1>CRM 7002 Cloud and Cloud-Native Security</h1>
+  <p>สรุปเนื้อหา Lecture 9–15 (สไลด์ 139–361) ตามสไลด์ของอาจารย์ปราโมทย์และสิ่งที่สอนในคาบ สำหรับอ่านทบทวนก่อนสอบ</p>
+  <p class="note">จัดทำโดยนักศึกษาเพื่อช่วยกันทบทวน ไม่ใช่เอกสารทางการของรายวิชา ควรตรวจกับสไลด์ต้นฉบับอีกครั้ง</p></div>
+  <div class="hero-card"><div>สอบปลายภาค เช้าวันอาทิตย์ที่ 13 ธันวาคม 2569</div><div class="count" id="days">–</div><div id="daysTxt">วัน</div></div></div>
+ <div class="search"><input id="q" type="search" placeholder="ค้นหาคำศัพท์ เช่น blast radius, JIT, SLA" aria-label="ค้นหา"><div id="res"></div></div>
+ <h2>เริ่มอ่านจากคาบไหนก็ได้</h2>
+ <div class="grid g2"><a class="card tile" href="#l9"><span class="slide-ref">23 ต.ค. · สไลด์ 139–160</span><h3>L9: Reference Architecture</h3><p class="muted">Reference architecture คือแผนที่กลาง: actors + layers + planes + interfaces + data flows ให้ทุกฝ่ายเรียกสิ่งเดียวกันตรงกัน</p><span class="prog" data-prog="l9"></span></a><a class="card tile" href="#l10"><span class="slide-ref">25 ต.ค. · สไลด์ 161–189</span><h3>L10: Shared Cloud Considerations</h3><p class="muted">คำถามไม่ใช่ "cloud ปลอดภัยไหม" แต่ "ผู้ให้บริการตอบความต้องการของเราไหม และเรารู้ได้อย่างไร"</p><span class="prog" data-prog="l10"></span></a><a class="card tile" href="#l11"><span class="slide-ref">8 พ.ย. · สไลด์ —</span><h3>L11: ทบทวนบริการ AWS (เตรียมสอบ CLF)</h3><p class="muted">คาบนี้ไม่มีสไลด์ของอาจารย์ เป็นคาบเตรียมสอบ AWS Certified Cloud Practitioner (CLF-C02)</p><span class="prog" data-prog="l11"></span></a><a class="card tile" href="#l12"><span class="slide-ref">15 พ.ย. · สไลด์ 190–244</span><h3>L12: Shared Responsibility</h3><p class="muted">แบ่งเป็น Security "of" the cloud (ผู้ให้บริการ) และ "in" the cloud (ลูกค้า)</p><span class="prog" data-prog="l12"></span></a><a class="card tile" href="#l13"><span class="slide-ref">22 พ.ย. · สไลด์ 246–272</span><h3>L13: Common Cloud Threats</h3><p class="muted">ภัยที่เน้นสุดคือ misconfiguration: storage หรือ security group เปิดกว้าง (0.0.0.0/0), ฐานข้อมูลเปิดสู่อินเทอร์เน็ต แค่สแกนก็เห็นข้อมูล</p><span class="prog" data-prog="l13"></span></a><a class="card tile" href="#l14"><span class="slide-ref">29 พ.ย. · สไลด์ 273–302</span><h3>L14: Foundational Security Controls</h3><p class="muted">Data sanitization: จำแนกและหาสำเนาทั้ง log, backup, snapshot แล้วลบ/ทำลาย และขอหลักฐานจากผู้ให้บริการ</p><span class="prog" data-prog="l14"></span></a><a class="card tile" href="#l15"><span class="slide-ref">6 ธ.ค. · สไลด์ 304–361</span><h3>L15: Least Privilege และ Defense in Depth</h3><p class="muted">Least privilege: ให้สิทธิ์เฉพาะที่จำเป็น ตัดสินจาก subject + action + resource + context (เวลา อุปกรณ์ ตำแหน่ง)</p><span class="prog" data-prog="l15"></span></a></div>
+ <h2>เส้นเรื่องที่เชื่อมทุกคาบ</h2>
+ <div class="card"><ol class="steps"><li><div><b>L9–10 · กรอบคิด</b><br><span class="muted">reference architecture แยก plane และเกณฑ์ตัดสินใจใช้คลาวด์</span></div></li><li><div><b>L12 · ความรับผิดชอบ</b><br><span class="muted">ใครต้องทำ control ไหน และต้องมีหลักฐาน</span></div></li><li><div><b>L13 · ภัยคุกคาม</b><br><span class="muted">เมื่อ control ไม่ถูกทำหรือทำผิด จะเกิดภัยอะไร (ส่วนใหญ่มาจาก configuration, credential, สิทธิ์เกิน, log ไม่พอ)</span></div></li><li><div><b>L14–15 · มาตรการ</b><br><span class="muted">control พื้นฐาน, least privilege และ defense in depth ที่ตอบภัยใน L13 โดยลด blast radius</span></div></li></ol></div>
+ <div class="callout"><b class="t">ความจริงเรื่องข้อสอบ</b>ข้อมูลที่มีคือตัวอย่างข้อสอบ 2 ข้อ แนวข้อสอบในหน้า "แนวข้อสอบ" จึงเป็นข้อสังเกตจากตัวอย่าง ไม่ใช่เกณฑ์ที่อาจารย์ประกาศ</div>
+</section>
+
+<section class="page" id="p-l9" hidden>
+ <h1>Lecture 9: Cloud Reference Architecture</h1>
+ <p class="muted">สไลด์ 139–160 · บันทึกการเรียน 23 ต.ค. 2026</p>
+ <p>แผนที่กลางสำหรับตอบว่า ใครทำอะไร ผ่านช่องทางใด ข้อมูลไหลไปทางไหน ความเชื่อถือเปลี่ยนที่จุดใด และหลักฐานเกิดที่ใด</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>Reference architecture คือแผนที่กลาง: actors + layers + planes + interfaces + data flows ให้ทุกฝ่ายเรียกสิ่งเดียวกันตรงกัน</li><li>ชั้นจากล่างขึ้นบน: Physical → Abstraction (virtualization) → Orchestration → Service → Interfaces/APIs; noisy neighbor คือเรื่อง isolation</li><li>3 plane: Management (มูลค่าสูงสุดต่อผู้โจมตี คุมด้วย MFA, สิทธิ์น้อย, log ของ API), Control, Data (authorization, encryption, rate limiting)</li><li>Trust boundary และ data flow: ทุกจุดที่ข้ามต้องมี control; east-west ไม่ไว้ใจโดยปริยาย</li><li>หลักฐานมาจาก telemetry ของทุก plane; ป้องกัน bucket สาธารณะให้หยุดตั้งแต่ก่อน deploy ด้วย IaC scanning และ policy-as-code</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Management/Control/Data plane</span> <span class="chip">Trust boundary</span> <span class="chip">Data flow</span> <span class="chip">Telemetry &amp; evidence</span> <span class="chip">Policy-as-code</span> <span class="chip">Drift detection</span> <span class="chip">API เป็นทั้งเครื่องมือและพื้นผิวโจมตี</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>ในคาบ อาจารย์เริ่มด้วยธุระรายวิชา (AWS Academy ACSF, literature review 3 บทความ ปี 2021–2026, โปรเจกต์ปลายภาค) แล้วสอนสไลด์ 139–160 ทีละหัวข้อ ปิดด้วยการอภิปรายตัวอย่างการกันไม่ให้ deploy storage สาธารณะ</div>
+ 
+<article class="card unit" id="l9-1" data-id="l9-1">
+ <header class="uh"><h3><span class="chip">1</span>แผนที่และชั้นของสถาปัตยกรรม</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 140–144</span><button class="btn alt read" data-read="l9-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบาย reference architecture แบบ vendor-neutral</li><li>ระบุหน้าที่ ความเสี่ยง และ control ของแต่ละชั้น</li></ul>
+ <div class="ub"><p>Reference architecture เป็น <b>แบบจำลองร่วม</b> ที่ทำให้ทีมเรียก component, ผู้เกี่ยวข้อง, interface, ความรับผิดชอบ และขอบเขตความปลอดภัยตรงกัน สูตรของสไลด์คือ <b>actors + layers + planes + interfaces + data flows</b></p>
+    <p>ชั้นหลักจากล่างขึ้นบน: Physical resources → Abstraction (virtualization) → Orchestration/Automation → Service layer → Interfaces/APIs ผู้ใช้บริการอยู่ด้านบน ผู้ดูแลและ provider อยู่ด้านข้าง</p>
+    <div class="callout"><b class="t">ห้องเรียน 00:45</b>อาจารย์ยกเรื่อง <b>noisy neighbor</b>: tenant หนึ่งกิน resource จนอีก tenant ใช้งานไม่ได้ จึงเป็นเรื่อง isolation และการจัดสรร resource provider ต้องรับประกันทรัพยากรขั้นต่ำให้แต่ละราย แม้จะ overprovision ได้ ผู้เชี่ยวชาญด้านความปลอดภัยต้องเข้าใจกลไก isolation ทางเทคนิคและการควบคุมการตั้งค่า</div>
+    <div class="callout"><b class="t">ห้องเรียน: orchestration</b>Orchestration คือการประสานงานให้ได้ configuration ที่ต้องการแบบอัตโนมัติ เริ่มจาก intent แล้ว plan, apply, observe และป้อนกลับเป็น feedback loop ดังนั้น <b>security gate ต้องอยู่ในเส้นทาง automation</b> ไม่เช่นนั้น automation จะ deploy ของที่ไม่ปลอดภัยซ้ำได้เร็วมาก</div></div>
+</article>
+<article class="card unit" id="l9-2" data-id="l9-2">
+ <header class="uh"><h3><span class="chip">2</span>Management, Control และ Data plane</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 145–148</span><button class="btn alt read" data-read="l9-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>แยก 3 plane ตามหน้าที่และภัยคุกคามที่พบบ่อย</li><li>เลือก control และ evidence ให้ตรงกับ plane</li></ul>
+ <div class="ub"><div class="grid g3">
+      <div class="card"><span class="chip m">Management</span><h3>ใครเปลี่ยนสภาพแวดล้อม</h3><p>Console, CLI, IaC, admin API, CI/CD<br><b>ภัย:</b> admin credential ถูกขโมย, เปลี่ยน policy โดยไม่ได้รับอนุญาต<br><b>control:</b> MFA, least privilege, JIT, approval, API audit log</p></div>
+      <div class="card"><span class="chip c">Control</span><h3>สถานะที่ควรเป็น</h3><p>Scheduler, controller, policy, route, autoscaling<br><b>ภัย:</b> ใช้ scheduler ผิดวัตถุประสงค์, แก้ routing หรือ policy<br><b>control:</b> จำกัดผู้แก้ desired state และ audit การเปลี่ยนแปลง</p></div>
+      <div class="card"><span class="chip d">Data</span><h3>งานจริงของบริการ</h3><p>Request, query, object, event, packet<br><b>ภัย:</b> data exfiltration, service exploitation<br><b>control:</b> authorization, segmentation, encryption, validation, DLP</p></div></div>
+    <div class="callout"><b class="t">ห้องเรียน 00:59</b>ถ้า attacker คุม management plane ได้ ไม่จำเป็นต้องเจาะ server เพราะสร้าง server ใหม่หรือควบคุมทุกอย่างได้เลย การป้องกัน API ของ management plane จึงเท่ากับการป้องกันสภาพแวดล้อมทั้งหมด</div>
+    <div class="callout"><b class="t">ห้องเรียน 01:01</b>Control plane เทียบ <b>desired state กับ actual state</b> แล้วปรับให้ตรงกัน เช่น ต้องการ 5 replica ก็ต้อง provision ให้ครบ ตัวอย่างคือ Kubernetes controller, load balancer controller, autoscaling, service mesh และ policy engine ถ้า attacker ปรับ autoscaling ได้ ก็ทำให้ resource ล้นหรือขาดได้ จึงต้องคุมว่าใครแก้ desired state ได้ และมี audit</div>
+    <div class="callout"><b class="t">ห้องเรียน 01:54</b>วิศวกรเข้าไปเปลี่ยน firewall ผ่าน console คือ management plane กฎที่บล็อก request ที่ไม่ผ่านนโยบายคือ control plane ส่วน request ที่ไหลผ่านไปถึงบริการคือ data plane</div></div>
+</article>
+<article class="card unit" id="l9-3" data-id="l9-3">
+ <header class="uh"><h3><span class="chip">3</span>ผู้ใช้ API และ Identity</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 149–151</span><button class="btn alt read" data-read="l9-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>แยก consumer กับ administrator</li><li>อธิบายว่า API เป็นพื้นผิวการทำงานและเป็นจุดควบคุม</li><li>เลือก identity pattern แบบ short-lived และ scoped</li></ul>
+ <div class="ub"><p><b>Consumer</b> ใช้บริการ ส่วน <b>administrator และ automation</b> เปลี่ยนบริการ ทั้งสองต้องมี identity และ governance แต่ปัญหา authorization ไม่เหมือนกัน</p>
+    <p>API ต้องตอบ 5 ข้อ: ใครเรียกได้ ทำอะไรได้ input ที่เชื่อได้คืออะไร rate เท่าไรรับได้ และ audit trail อยู่ที่ใด ความเสี่ยงที่พบบ่อยคือ credential รั่ว, authorization พัง, ไม่ throttle, integration ไม่ปลอดภัย และไม่มี log</p>
+    <div class="callout"><b class="t">ห้องเรียน 01:38</b>อาจารย์ใช้ API gateway เป็นตัวอย่าง: เป็น interface ที่ลูกค้าใช้ แต่ก็เป็น <b>security control point</b> ที่ตรวจ authentication, authorization, validate request และจำกัด rate รวมทั้งบันทึก log ได้ ถ้า admin เข้าทาง management plane ก็แก้ API, policy หรือ rate limit ได้ทั้งหมด</div>
+    <div class="callout"><b class="t">ห้องเรียน 01:14</b>Identity มี 4 กลุ่ม: human (admin, developer, auditor), workload (VM role, pod identity, function role), service และ external (partner, ลูกค้า ผ่าน federation) แนวทางคือ <b>short-lived, scoped, auditable</b> แทน static credential ที่กว้างและอายุยาว เช่น แอปที่ต้องเข้า database ควรได้ token ชั่วคราวเฉพาะงาน</div></div>
+</article>
+<article class="card unit" id="l9-4" data-id="l9-4">
+ <header class="uh"><h3><span class="chip">4</span>Trust boundary และ Data flow</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 152–153, 155</span><button class="btn alt read" data-read="l9-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ชี้ trust boundary สำคัญของ cloud</li><li>วิเคราะห์ north-south และ east-west</li><li>ผูก control เข้ากับ data lifecycle</li></ul>
+ <div class="ub"><p><b>Trust boundary</b> คือจุดที่สมมติฐานเรื่องความเชื่อถือเปลี่ยน ตัวอย่าง: Internet-to-API, customer-to-provider, tenant-to-tenant, administrator-to-management-plane, workload-to-data การข้ามควรกระตุ้น authentication, authorization, validation, encryption, logging หรือ policy</p>
+    <p><b>Data flow</b>: Collect → Process → Store → Share → Delete/retain ให้จัดประเภทข้อมูลก่อน แล้วติดตามการเคลื่อนที่ จากนั้นจึงผูก encryption, key ownership, residency, masking, DLP, log, retention และ proof of deletion</p>
+    <div class="callout"><b class="t">ห้องเรียน 01:29</b>North-south คือทราฟฟิกจากภายนอกเข้า-ออก ต้องมี DNS security, DDoS protection, CDN, WAF, API gateway, TLS และ rate limit ส่วน east-west คือ service ต่อ service ภายใน ต้องใช้ service identity, mTLS, network policy, segmentation และ least privilege ห้ามถือว่าทราฟฟิกภายในปลอดภัยโดยอัตโนมัติ อาจารย์ยังเตือนว่า DNS เป็นปัจจัยสำคัญ ถ้า resolve ไม่ได้ก็ใช้บริการไม่ได้</div>
+    <div class="callout"><b class="t">ห้องเรียน 02:01</b>กรณี SaaS มี 3 ฝ่าย: ผู้ใช้ (consumer), SaaS provider และ external identity provider แต่ละคู่คือ trust boundary ถ้ามีการเปลี่ยนความสัมพันธ์ความเชื่อถือ ต้องมี security control ใหม่</div></div>
+</article>
+<article class="card unit" id="l9-5" data-id="l9-5">
+ <header class="uh"><h3><span class="chip">5</span>Telemetry, Evidence และ Control point</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 154, 156</span><button class="btn alt read" data-read="l9-5" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ระบุ log ของแต่ละ plane</li><li>ประเมินความพร้อมของ evidence</li><li>จัดวาง control ตามประเภท preventive, detective, corrective, evidentiary</li></ul>
+ <div class="ub"><p>ทุกสถาปัตยกรรมต้องมี <b>หลักฐานที่คงทน</b>: management log (API call, admin change, IAM event), control-plane log (scheduler, policy, route, admission) และ data-plane log (request, query, object read, flow) ส่งเข้า central evidence store เพื่อ detect, investigate, audit และ prove compliance</p>
+    <div class="callout"><b class="t">ห้องเรียน 01:25</b>Log ต้อง <b>immutable</b> หมายถึงเขียนแล้วไม่ควรมีใครแก้ได้ แม้แต่ admin (ใช้ WORM storage หรือเทคนิคอื่นก็ได้) ต้องมี index เพื่อค้นหาเร็ว correlate ข้อมูลได้ และมี alert อาจารย์ให้คำถามตรวจ 5 ข้อ: เปิดโดยปริยายไหม admin ลบได้ไหม ครอบคลุมทุก region และ account ไหม timestamp sync ไหม retention พอไหม</div>
+    <div class="callout"><b class="t">ห้องเรียน 02:02</b>การเรียก management API ต้องเหลือรอยทั้ง IAM identity log, timestamp, source IP, request parameter และ change-management record ถ้าไม่มี จะไม่รู้ว่าใครทำอะไร</div>
+    <p>คำถามวางตำแหน่ง control: control นี้เป็น <b>preventive, detective, corrective หรือ evidentiary</b></p></div>
+</article>
+<article class="card unit" id="l9-6" data-id="l9-6">
+ <header class="uh"><h3><span class="chip">6</span>Scenario, Failure pattern และสรุป</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 157–160</span><button class="btn alt read" data-read="l9-6" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ไล่ลำดับการไหลของ customer portal ก่อนกำหนด control</li><li>จำแนก 5 failure pattern</li><li>สรุปหลักการ reference architecture</li></ul>
+ <div class="ub"><p>ลำดับคิดของสไลด์: <b>ไล่ flow ก่อน แล้วค่อยกำหนด control</b> ลูกค้าเข้า API Gateway → container service → managed database โดยมี admin และ pipeline ไปทาง management plane และมี log กับ evidence store รับข้อมูลจากทุกส่วน</p>
+    <div class="callout"><b class="t">ห้องเรียน 01:58</b>โจทย์: จะป้องกัน public bucket ถูก deploy ได้อย่างไร อาจารย์ชี้ว่า <b>ควรป้องกันก่อน deploy</b> ด้วยการสแกน IaC template และ policy-as-code หรือ organization policy จะดีกว่าตรวจหลัง deploy แล้ว</div>
+    <div class="grid g2"><div class="card"><h3>5 failure pattern</h3><ol><li>Plane confusion</li><li>Hidden trust boundary</li><li>Untraced data flow</li><li>Weak API governance</li><li>Missing evidence</li></ol></div>
+    <div class="card"><h3>5 ข้อสรุป</h3><p>Layers เผยความรับผิดชอบ · Planes เผยเส้นทางโจมตี · API คือพื้นผิวการทำงาน · Boundary กำหนดความเชื่อถือ · Data flow กำหนดการป้องกัน</p></div></div></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l10" hidden>
+ <h1>Lecture 10: Shared Cloud Considerations</h1>
+ <p class="muted">สไลด์ 161–189 · บันทึกการเรียน 25 ต.ค. 2026</p>
+ <p>คุณภาพบริการ ความเป็นส่วนตัว ความปลอดภัย การกำกับดูแล และการออกจากบริการ เป็นเรื่องที่ provider กับลูกค้าต้องรับผิดชอบร่วมกัน</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>คำถามไม่ใช่ "cloud ปลอดภัยไหม" แต่ "ผู้ให้บริการตอบความต้องการของเราไหม และเรารู้ได้อย่างไร"</li><li>Availability: multi-AZ เป็นขั้นต่ำ, multi-region + CDN ถ้ามีผู้ใช้ทั่วโลก, degraded mode, ทดสอบ failover จริง, ทำ dependency mapping (identity, DNS, certificate, CI/CD)</li><li>SLA: ต้องรู้ว่าวัดอะไรและไม่วัดอะไร เครดิตชดเชยมักไม่คุ้มความเสียหายทางธุรกิจ จึงต้องมีแผนของเราเอง</li><li>Privacy/security: เข้ารหัส traffic ระหว่าง instance, data residency, purpose limitation, retention/deletion; รู้ว่ามีผู้รับเหมาช่วงรายใด</li><li>Lock-in ไม่ได้ไม่ดีเสมอ ต้องชั่งได้เสีย แต่ต้องมี exit plan และ export ข้อมูลได้</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Availability / Resilience</span> <span class="chip">Degraded mode</span> <span class="chip">SLA</span> <span class="chip">Data residency</span> <span class="chip">Subcontractor / Outsourcing</span> <span class="chip">Lock-in &amp; Exit plan</span> <span class="chip">Decision checklist</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>สอนสไลด์ 161–189 ตั้งแต่ Availability ถึง Decision Checklist มีสาธิตบนเบราว์เซอร์ระหว่าง Scenario และมีแบบฝึกหัดเลือกแพลตฟอร์ม analytics สำหรับข้อมูลนักศึกษา</div>
+ 
+<article class="card unit" id="l10-1" data-id="l10-1">
+ <header class="uh"><h3><span class="chip">1</span>Availability, Performance และ Resilience</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 163–168, 173–174</span><button class="btn alt read" data-read="l10-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>แยก availability ออกจาก resilience</li><li>คำนวณ RTO และ RPO ในสถานการณ์ตัวอย่าง</li><li>ออกแบบการเฝ้าระวังจากมุมมองผู้ใช้</li></ul>
+ <div class="ub"><p>คำถามหลักของสไลด์: ปัญหาไม่ใช่ว่า cloud ปลอดภัยหรือไม่ แต่เป็นว่าองค์กร <b>เข้าใจ กำกับ วัด และตรวจสอบ</b> สิ่งที่ใช้ร่วมกันหรือไม่</p>
+    <div class="grid g2">
+      <div class="card"><h3>Availability</h3><p>ผู้ใช้เข้าถึงบริการได้เมื่อจำเป็นหรือไม่ ขึ้นกับ region, zone, network, identity, DNS, configuration และการออกแบบแอป <b>SLA ของ provider ไม่เท่ากับ application availability</b></p></div>
+      <div class="card"><h3>Resiliency</h3><p>ระบบทนการหยุดชะงัก กู้คืนในขอบเขตที่ยอมรับ และปรับตัวหลังล้มเหลวได้หรือไม่ ใช้ <b>RTO</b> (เวลากู้บริการ) และ <b>RPO</b> (ข้อมูลที่ยอมเสียในรูปเวลา)</p></div></div>
+    <div class="callout"><b class="t">ห้องเรียน</b>RTO และ RPO วัดเป็น <b>เวลา</b> ไม่ใช่จำนวนเมกะไบต์ อาจารย์ย้ำว่าถ้า web ใช้ multi-zone แต่ database ไม่ทำ multi-zone ด้วย ก็ไม่เกิดประโยชน์ เพราะส่วนหนึ่งล้มแล้วอีกส่วนใช้ต่อไม่ได้ ต้องออกแบบทุก component ให้สอดคล้อง และต้องรู้ว่า core business ที่ต้องรันให้ได้ขั้นต่ำคืออะไร</div>
+    <div class="callout"><b class="t">ห้องเรียน: monitoring</b>การดูแค่ health ของเครื่องไม่พอ เพราะไม่ใช่มุมมองผู้ใช้โดยตรง ให้ใช้ <b>synthetic transaction</b> จำลองการทำรายการจริง แม้จะมีต้นทุนหรือรบกวนระบบบ้าง ใช้ SLO สำหรับ response time, error rate, throughput และดู latency ทั้งฝั่ง provider กับฝั่งแอป</div>
+    <div class="callout"><b class="t">ห้องเรียน: Performance</b>ตั้งเกณฑ์ autoscaling ให้เหมาะ ถ้าตั้ง CPU 90% กว่าจะ scale ผู้ใช้อาจช้าไปแล้ว ถ้าตั้งต่ำเกินก็สิ้นเปลือง database แบบ relational ที่ scale แนวตั้งอย่างเดียวมักเป็นคอขวด อาจใช้ cache หรือ read replica แต่ทุกอย่างมีต้นทุน</div>
+    <p><b>รูปแบบการออกแบบ resilience:</b> redundancy, graceful degradation (ส่วนที่ไม่สำคัญล้มได้ ธุรกิจหลักยังทำงาน), recovery automation, dependency mapping, chaos และ DR testing, immutable evidence</p>
+    <p class="muted">หมายเหตุ: backup ที่ไม่เคย restore เป็นเพียงสมมติฐาน ไม่ใช่ resilience control (สไลด์ 173)</p></div>
+</article>
+<article class="card unit" id="l10-2" data-id="l10-2">
+ <header class="uh"><h3><span class="chip">2</span>Privacy และ Shared Security</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 169–172</span><button class="btn alt read" data-read="l10-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายหลักการ privacy 6 ข้อ</li><li>ระบุตำแหน่งที่ข้อมูลส่วนบุคคลซ่อนอยู่</li><li>ตัดสินความรับผิดชอบรายชั้น</li></ul>
+ <div class="ub"><p>Privacy ดูว่าข้อมูลส่วนบุคคลถูก <b>เก็บ ประมวลผล จัดเก็บ แชร์ เก็บรักษา และลบ</b> อย่างถูกต้องตามกฎหมาย เป็นธรรม และควบคุมได้หรือไม่ ควบคุม 6 ด้าน: data minimization, purpose limitation, residency and transfer, access transparency, retention and deletion, privacy by design</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>กฎของสไลด์คือ <b>protect every copy</b> ไม่ใช่เฉพาะฐานข้อมูลหลัก ข้อมูลอาจอยู่ใน log, backup, analytics export, support ticket หรือ AI/ML pipeline อาจารย์ยกเรื่อง data minimization ให้ถามว่าจำเป็นต้องเก็บเลขบัตรประชาชนหรือวันเกิดจริงหรือไม่ และให้ตามดูว่าข้อมูลไหลไปอยู่ที่ใดบ้าง</div>
+    <p><b>Shared security:</b> provider-managed ไม่เท่ากับ customer secure ลูกค้ามักยังรับผิดชอบ identity, data, application security, configuration, monitoring และ acceptable use ช่องว่างเกิดตรงที่ <b>แต่ละฝ่ายคิดว่าอีกฝ่ายรับผิดชอบ</b> คำถามควบคุม: ใครกำหนดค่า ใครเฝ้าระวัง ใครพิสูจน์ได้</p></div>
+</article>
+<article class="card unit" id="l10-3" data-id="l10-3">
+ <header class="uh"><h3><span class="chip">3</span>Auditability, Outsourcing, SLA และ Maintenance</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 175–179</span><button class="btn alt read" data-read="l10-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ระบุองค์ประกอบ governance</li><li>จัดทำรายการตรวจ third-party risk</li><li>เปรียบเทียบ SLA credit กับความเสียหายธุรกิจ</li></ul>
+ <div class="ub"><p><b>Governance</b> แปลง risk appetite เป็นการตัดสินใจและ control ที่ทำซ้ำได้ ประกอบด้วย policy, owner, standard, evidence และ exception (ต้องมีเวลา มีเจ้าของ และเมื่อหมดอายุต้องทบทวน)</p>
+    <p><b>Auditability</b> คือความสามารถในการหาหลักฐานที่เชื่อถือได้ว่า control ทำงานจริง หลักฐานอยู่ได้หลายที่: log ของลูกค้า, รายงานของ provider, audit trail ของ SaaS, ticket, CI/CD และสัญญา ต้องครบ เก็บนานพอ sync เวลา กันการแก้ไข และเรียกดูได้ <b>รายงานของ provider ไม่ได้พิสูจน์ว่า tenant ของลูกค้าปลอดภัย</b></p>
+    <div class="callout"><b class="t">ห้องเรียน: audit log</b>เมื่อมีการเปลี่ยนค่า ต้องรู้ว่า <b>ใครทำ ค่าเก่าคืออะไร ค่าใหม่คืออะไร</b> ถ้าไม่มี จะพิสูจน์ไม่ได้ว่าใครเปลี่ยนอะไร</div>
+    <p><b>Outsourcing</b> คือการมอบงาน ไม่ใช่การกำจัด accountability ตรวจ: due diligence, ข้อผูกพันด้านความปลอดภัย, breach notification, subprocessor, ขอบเขตการเข้าถึง และเงื่อนไข exit/export/deletion</p>
+    <div class="callout"><b class="t">ห้องเรียน: SLA</b>ต้องรู้ว่าอะไรถูกวัดและอะไรไม่ถูกวัด credit ที่ได้คืนมักไม่คุ้มกับความเสียหายทางธุรกิจ ถ้า provider ผิด SLA บ่อย ก็ต้องตัดสินใจว่าจะทนหรือย้าย</div>
+    <p><b>Maintenance และ versioning:</b> provider patch, upgrade, deprecate บริการอยู่ตลอด การเปลี่ยนแปลงกระทบ API, runtime, integration, security default และ log ต้องมีขั้นตอน notice → test → change → verify และแผน rollback</p></div>
+</article>
+<article class="card unit" id="l10-4" data-id="l10-4">
+ <header class="uh"><h3><span class="chip">4</span>Interoperability, Portability, Reversibility, Lock-in</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 180–184</span><button class="btn alt read" data-read="l10-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>แยกแนวคิดทั้งสี่ให้ถูกต้อง</li><li>จัดประเภทตัวอย่าง lock-in</li><li>เข้าใจข้อจำกัดด้านต้นทุนและการปฏิบัติการ</li></ul>
+ <div class="ub"><table><thead><tr><th>แนวคิด</th><th>คำถามหลัก</th></tr></thead><tbody>
+    <tr><td>Interoperability</td><td>ระบบ บริการ identity รูปแบบข้อมูลและ API ทำงานร่วมกันได้หรือไม่</td></tr>
+    <tr><td>Portability</td><td>workload ย้ายได้หรือไม่ ครอบคลุมแอป ข้อมูล identity นโยบาย หลักฐาน และ operations</td></tr>
+    <tr><td>Reversibility</td><td>ออกจากบริการได้อย่างปลอดภัยหรือไม่ รวม export, ยกเลิกสัญญา, เก็บหลักฐาน, ยืนยันการลบ</td></tr>
+    <tr><td>Vendor lock-in</td><td>การย้ายผู้ให้บริการแพง ช้า เสี่ยง หรือทำไม่ได้จริง</td></tr></tbody></table>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์เตือนเรื่องต้นทุนการนำข้อมูลออก (egress) ที่อาจแพงมาก และการย้ายแอปที่ใช้ PaaS เฉพาะเจ้าไม่ใช่เรื่องง่าย ส่วน cost กับ operations ก็กระทบการออกแบบความปลอดภัย: HA, resilience, portability, audit log, private connectivity และ managed security services ล้วนมีค่าใช้จ่าย ไม่ได้มาฟรี</div>
+    <p>สไลด์สรุป: lock-in ไม่ได้เลวเสมอ ผู้ให้บริการเฉพาะเจ้าอาจให้คุณค่าสูง ความเสี่ยงอยู่ที่ <b>dependency ที่ไม่ได้ถูกจัดการ</b> หลักการออกแบบคือ <i>decide deliberately what you are willing to depend on</i></p></div>
+</article>
+<article class="card unit" id="l10-5" data-id="l10-5">
+ <header class="uh"><h3><span class="chip">5</span>Decision checklist และ Scenario</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 185–189</span><button class="btn alt read" data-read="l10-5" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ใช้ checklist 6 ด้านประเมินบริการ</li><li>แยกข้อที่ต้องปฏิเสธออกจากข้อที่ลดความเสี่ยงได้</li><li>สรุปหลักการ</li></ul>
+ <div class="ub"><div class="grid g3">
+      <div class="card"><h3>Service quality</h3><p>Availability, performance, support และ maintenance วัดได้หรือไม่</p></div>
+      <div class="card"><h3>Security + privacy</h3><p>Identity, encryption, logging, data flow, residency, retention กำหนดไว้หรือไม่</p></div>
+      <div class="card"><h3>Governance</h3><p>เจ้าของ การอนุมัติ ข้อยกเว้น และเส้นทางยกระดับมีบันทึกหรือไม่</p></div>
+      <div class="card"><h3>Auditability</h3><p>เก็บ รักษา และแสดงหลักฐานตามต้องการได้หรือไม่</p></div>
+      <div class="card"><h3>Outsourcing</h3><p>ประเมินความเสี่ยงของ provider, partner, broker, carrier, subprocessor แล้วหรือยัง</p></div>
+      <div class="card"><h3>Exit readiness</h3><p>ส่งออกข้อมูล เก็บหลักฐาน ถอนสิทธิ์ ลบข้อมูล และย้ายระบบได้หรือไม่</p></div></div>
+    <div class="callout"><b class="t">หลักการสรุป (สไลด์ 188)</b>Treat every cloud dependency as something to govern, measure, verify and recover from.</div>
+    <div class="callout"><b class="t">ห้องเรียน</b>คำถามอภิปรายท้ายบท: ทำไม provider availability ไม่เท่ากับ application availability · หลักฐานใดพิสูจน์ว่า SaaS admin เปลี่ยน retention policy · ความเสี่ยง privacy ที่อยู่นอกฐานข้อมูลหลักมีอะไรบ้าง</div></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l11" hidden>
+ <h1>Lecture 11: ทบทวนบริการ AWS</h1>
+ <p class="muted">ไม่มีสไลด์ในไฟล์ 01 · บันทึกการเรียน 8 พ.ย. 2026 (2 ไฟล์วิดีโอ)</p>
+ <p>ครั้งนี้เนื้อหาเป็นการทบทวนบริการ AWS และแนวทางเตรียมสอบ ส่วนใหญ่ไม่อยู่ในสไลด์ของอาจารย์ ผู้เรียนควรใช้ cheat sheet ในโฟลเดอร์ CLF02 ประกอบ</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>คาบนี้ไม่มีสไลด์ของอาจารย์ เป็นคาบเตรียมสอบ AWS Certified Cloud Practitioner (CLF-C02)</li><li>ไล่ฟลาชการ์ด AWS Service Cards 125 ใบ จุดที่เน้นคือจำ one-liner ของแต่ละบริการให้จับคู่กับโจทย์สถานการณ์ได้</li><li>ถ้าไม่รู้จักชื่อบริการ อาจตอบผิดได้แม้เข้าใจหลักการ</li><li>ช่วงท้ายคาบให้ทำแบบทดสอบใน Microsoft Forms</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">S3 / EBS / EFS</span> <span class="chip">SQS / SNS / EventBridge</span> <span class="chip">VPC endpoint / PrivateLink</span> <span class="chip">Security Hub / GuardDuty</span> <span class="chip">AWS CAF (6 perspective)</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>นาทีที่ 3–11 เอกสารอบรม NCSA Cloud Security CB Workshop · 14–59 ฟลาชการ์ด 125 ใบ · 60–67 แจกไฟล์ใน Teams และ PDF ข้อสอบ · 69–112 ทำแบบทดสอบ Forms</div>
+ 
+<article class="card unit" id="l11-1" data-id="l11-1">
+ <header class="uh"><h3><span class="chip">1</span>บริการ AWS ที่ถูกกล่าวถึงในห้องเรียน</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ CLF02 cheat sheet</span><button class="btn alt read" data-read="l11-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>จับคู่บริการ AWS กับหน้าที่หลัก</li><li>เห็นภาพรวม storage, messaging, network endpoint และ CAF</li></ul>
+ <div class="ub"><p>ทรานสคริปต์ของ Lecture 11 เป็นเสียงถอดอัตโนมัติที่เพี้ยนมาก จึงสรุปได้เฉพาะหัวข้อที่จับได้ชัด อาจารย์ไล่ทบทวนบริการโดยเน้นการจำ <b>one-liner</b> ของแต่ละบริการ และบอกว่าส่วนที่เรียนในรายวิชาให้ดูรายละเอียดมากกว่า</p>
+   <table><thead><tr><th>กลุ่ม</th><th>บริการ</th><th>หน้าที่โดยสรุป</th></tr></thead><tbody>
+   <tr><td>Storage</td><td>Amazon S3<br>Amazon EBS<br>Amazon EFS<br>Amazon FSx for Windows</td><td>object storage<br>block storage สำหรับ EC2<br>shared file system แบบ NFS (Linux)<br>ไฟล์เซิร์ฟเวอร์ Windows (SMB)</td></tr>
+   <tr><td>Messaging</td><td>Amazon SQS<br>Amazon SNS<br>Amazon EventBridge</td><td>message queue เพื่อ decoupling<br>publish/subscribe<br>event bus เชื่อมแอปและบริการ</td></tr>
+   <tr><td>Network</td><td>Internet gateway<br>VPC endpoint / PrivateLink</td><td>เส้นทางสู่ Internet ของ VPC<br>เข้าถึงบริการแบบ private</td></tr>
+   <tr><td>Security</td><td>AWS Security Hub<br>Amazon GuardDuty</td><td>รวม security finding จากหลายบริการและหลายบัญชี<br>ตรวจจับภัยคุกคาม</td></tr>
+   <tr><td>Adoption</td><td>AWS CAF</td><td>6 perspective: Business, People, Governance, Platform, Security, Operations</td></tr></tbody></table>
+   <div class="callout warn"><b class="t">ข้อจำกัดของข้อมูล</b>ส่วนต้นและปลายของการบันทึกเป็นเรื่องการสอบและโครงการ ซึ่งไม่ได้นำมาไว้ ตารางด้านบนยืนยันกับ CLF02 cheat sheet ในโฟลเดอร์ ไม่ใช่การคัดลอกคำพูดอาจารย์</div></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l12" hidden>
+ <h1>Lecture 12: Shared Responsibility</h1>
+ <p class="muted">สไลด์ 190–244 · บันทึกการเรียน 15 พ.ย. 2026</p>
+ <p>ความรับผิดชอบด้านความปลอดภัยเปลี่ยนไปตามชั้นของสถาปัตยกรรมและรูปแบบบริการ ปัญหาเกิดเมื่อทั้งสองฝ่ายต่างคิดว่าอีกฝ่ายเป็นเจ้าของ control</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>แบ่งเป็น Security "of" the cloud (ผู้ให้บริการ) และ "in" the cloud (ลูกค้า)</li><li>IaaS: ลูกค้าดูแล OS ขึ้นไป · PaaS: โค้ด แอป ข้อมูล · SaaS: ผู้ใช้ สิทธิ์ การแชร์ การตั้งค่า tenant</li><li>รายงาน compliance ของผู้ให้บริการไม่ได้ทำให้ลูกค้า compliant อัตโนมัติ ต้องแมป control และเก็บหลักฐานส่วนของตน</li><li>ความล้มเหลวที่พบบ่อย: เปิด public ทั้งที่มี private endpoint, สิทธิ์เกิน, log เก็บสั้น, backup ไม่เคยทดสอบ restore, จัดการ key ผิด</li><li>ใช้ RACI กำหนดว่าใครรับผิดชอบ control ใด และต้องมีแหล่งหลักฐาน</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Of / In the cloud</span> <span class="chip">IaaS / PaaS / SaaS</span> <span class="chip">Shared control</span> <span class="chip">RACI</span> <span class="chip">Evidence</span> <span class="chip">Managed Kubernetes / serverless</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>สอนสไลด์ Shared Responsibility สองชุด: ชุดแรกถึง Scenario Public Storage Exposure และชุดที่สองตามรูปแบบบริการ IaaS/PaaS/SaaS, managed DB, Kubernetes, RACI</div>
+ 
+<article class="card unit" id="l12-1" data-id="l12-1">
+ <header class="uh"><h3><span class="chip">1</span>“Of” the cloud กับ “In” the cloud</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 190–199</span><button class="btn alt read" data-read="l12-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>แยกความรับผิดชอบของ provider และลูกค้า</li><li>อธิบายว่าความคลุมเครือสร้างความเสี่ยงอย่างไร</li></ul>
+ <div class="ub"><div class="grid g2"><div class="card"><h3>Security <i>of</i> the cloud (Provider)</h3><p>ศูนย์ข้อมูลและสถานที่ ฮาร์ดแวร์ network, hypervisor, platform layer ที่ provider ดูแล และความพร้อมใช้งานของบริการ</p></div>
+    <div class="card"><h3>Security <i>in</i> the cloud (Customer)</h3><p>การจัดประเภทและปกป้องข้อมูล identity และ access การตั้งค่า tenant ความปลอดภัยของแอป และ guest OS ใน IaaS รวมทั้ง logging และ monitoring</p></div></div>
+    <p><b>ทำไมความคลุมเครือเป็นความเสี่ยง:</b> หลายเหตุการณ์เกิดเมื่อสองฝ่ายต่างสันนิษฐานว่าอีกฝ่ายเป็นเจ้าของ control ตัวอย่าง: provider เข้ารหัส storage แต่ลูกค้าเปิด bucket เป็น public</p>
+    <p>ตามความรับผิดชอบรายชั้น (สไลด์ 195–199): ชั้นกายภาพเป็นของ provider ลูกค้าตรวจสอบผ่านรายงานการตรวจสอบและสัญญา, ชั้น virtualization provider ป้องกัน hypervisor แต่ลูกค้ายังต้องกำหนดขอบเขต account/network/IAM, ชั้น identity ลูกค้าเป็นเจ้าของ (joiner/mover/leaver, MFA, privileged access, service account), ชั้น data ลูกค้ารับผิดชอบการจัดประเภท การเก็บรักษา และข้อกำหนดทางกฎหมาย</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ย้ำว่าระดับความรับผิดชอบมีขอบเขต shared responsibility คือการแบ่งหน้าที่ป้องกัน ไม่ใช่เรื่องการฟ้องร้อง ซึ่งเป็นประเด็นทางกฎหมายอีกเรื่อง</div></div>
+</article>
+<article class="card unit" id="l12-2" data-id="l12-2">
+ <header class="uh"><h3><span class="chip">2</span>Shared control: configuration, encryption, logging, backup, compliance</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 200–216</span><button class="btn alt read" data-read="l12-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ระบุความล้มเหลวของ shared control ที่พบบ่อย</li><li>แยกสิ่งที่ provider จัดให้กับสิ่งที่ลูกค้าต้องตั้งค่า</li></ul>
+ <div class="ub"><p><b>Configuration คือความล้มเหลวที่พบมากที่สุด:</b> provider มีความสามารถ แต่ผลจริงขึ้นกับการตั้งค่า เช่น bucket ที่รองรับ private แต่ถูกเปิด public, database ที่รองรับ private endpoint แต่เปิด public access, logging ที่มีแต่ retention สั้นเกินไป, backup ที่ไม่เคยทดสอบ restore</p>
+    <table><thead><tr><th>Control</th><th>Provider จัดให้</th><th>ลูกค้าต้องทำ</th></tr></thead><tbody>
+    <tr><td>Encryption</td><td>กลไกเข้ารหัส KMS/HSM การเข้ารหัสโดยปริยาย</td><td>เลือก key option, key policy, สิทธิ์ใช้ key, rotation</td></tr>
+    <tr><td>Logging</td><td>ความสามารถ audit log, รายงาน</td><td>เปิด export เก็บ retention ตรวจ ป้องกันการแก้ไข</td></tr>
+    <tr><td>Backups</td><td>snapshot, replication, durable storage</td><td>ขอบเขต retention สิทธิ์ ทดสอบ restore RTO/RPO</td></tr>
+    <tr><td>Patching</td><td>แพลตฟอร์มและโครงสร้างพื้นฐาน</td><td>guest OS, image, library, dependency</td></tr></tbody></table>
+    <p><b>5 ความเข้าใจผิด:</b> “provider จัดการให้แล้ว” · “ค่าเริ่มต้นปลอดภัย” · “managed แปลว่ามี monitoring” · “compliance รับสืบทอดมาได้” · “มี backup แล้ว” (และ “ไม่ต้องมีเจ้าของ”)</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ชี้ว่าใบรับรองของ provider นำมาเป็นส่วนประกอบได้ แต่ <b>ไม่ใช่การรับรอง workload ของลูกค้าอัตโนมัติ</b> ลูกค้าต้องมีการตั้งค่า การควบคุมการเข้าถึง data classification, retention, การเฝ้าระวังกิจกรรมผู้ใช้ และข้อกำหนดตามสัญญาของตน</div></div>
+</article>
+<article class="card unit" id="l12-3" data-id="l12-3">
+ <header class="uh"><h3><span class="chip">3</span>รูปแบบบริการ IaaS, PaaS, SaaS, container และ serverless</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 217–235</span><button class="btn alt read" data-read="l12-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>จัดสรรความรับผิดชอบรายชั้นตามรูปแบบบริการ</li><li>จำแนก inherited, customer-configurable และ shared control</li></ul>
+ <div class="ub"><p>ยิ่งบริการ managed มากขึ้น provider ทำงานเชิงปฏิบัติการมากขึ้น และลูกค้ามองเห็นระดับต่ำน้อยลง แต่ <b>accountability ของลูกค้ายังอยู่</b></p>
+    <div class="scroll"><table><thead><tr><th>ชั้น</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
+    <tr><td>กายภาพ / virtualization</td><td>Provider</td><td>Provider</td><td>Provider</td></tr>
+    <tr><td>Guest OS / runtime</td><td>ลูกค้า</td><td>Provider</td><td>Provider</td></tr>
+    <tr><td>Application code</td><td>ลูกค้า</td><td>ลูกค้า</td><td>Provider</td></tr>
+    <tr><td>Tenant configuration</td><td>ลูกค้า</td><td>ลูกค้า</td><td>ลูกค้า</td></tr>
+    <tr><td>Identity และ access</td><td>ลูกค้า</td><td>ลูกค้า</td><td>ลูกค้า</td></tr>
+    <tr><td>Data classification</td><td>ลูกค้า</td><td>ลูกค้า</td><td>ลูกค้า</td></tr></tbody></table></div>
+    <p>ความเสี่ยงของ IaaS: guest OS ไม่ได้ patch, พอร์ตจัดการเปิด, snapshot ถูกลืม · ของ PaaS: dependency มีช่องโหว่แม้ runtime ปลอดภัย, service identity สิทธิ์เกิน, secret รั่วใน environment variable · ของ SaaS: sharing, OAuth app, guest user และ admin สิทธิ์สูง</p>
+    <p><b>Inherited control</b> คือ control ที่ provider ดำเนินการและลูกค้าพึ่งพา (เช่นความมั่นคงทางกายภาพ) มีผลเฉพาะชั้นของ provider ไม่ได้พิสูจน์การตั้งค่าหรือ data governance ของลูกค้า <b>Managed database ไม่ได้แปลว่า managed data governance</b> และ managed Kubernetes ย้ายการดูแล control plane แต่ workload ยังเป็นภาระลูกค้า</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ยกตัวอย่างแอปเดียวที่เลือก deploy แบบ IaaS, PaaS หรือ SaaS ฟังก์ชันธุรกิจเหมือนเดิม แต่ความรับผิดชอบต่างกันมาก (สไลด์ 242)</div></div>
+</article>
+<article class="card unit" id="l12-4" data-id="l12-4">
+ <header class="uh"><h3><span class="chip">4</span>ช่องว่าง หลักฐาน RACI และ scenario</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 211–214, 236–244</span><button class="btn alt read" data-read="l12-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ระบุช่องว่างความรับผิดชอบ 6 แบบ</li><li>กำหนด RACI พร้อมเจ้าของหลักฐาน</li></ul>
+ <div class="ub"><p><b>ช่องว่างความรับผิดชอบ:</b> abstraction gap · assumption gap · integration gap · lifecycle gap · evidence gap · skill gap</p>
+    <p><b>RACI + Evidence:</b> ทุก control ต้องกำหนด Responsible, Accountable, Consulted, Informed และ <b>เจ้าของหลักฐาน</b> ที่เก็บหลักฐานว่า control ทำงานจริง เช่น เปิด storage logging → config history และ log; patch guest OS → patch report และผลสแกน; หมุน key → KMS audit log และ change record</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>การกำหนดความรับผิดชอบยังไม่สมบูรณ์จนกว่าจะระบุแหล่งหลักฐาน อาจารย์ให้ดู exit และ evidence ประกอบเสมอ</div>
+    <div class="callout"><b class="t">Scenario สไลด์ 213</b>ผู้ดูแลฝั่งลูกค้าเปิด bucket ที่เก็บรายงานลับให้ public ต้องมีหลักฐานว่า ใครเปลี่ยนค่า เมื่อไร จากที่ใด มีการอนุมัติหรือไม่ และมีใครเข้าถึงวัตถุบ้าง</div>
+    <p>Checklist ก่อนนำบริการมาใช้ (สไลด์ 214): <b>Layer · Owner · Operator · Evidence · Boundary · Failure path</b></p></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l13" hidden>
+ <h1>Lecture 13: Common Cloud Threats</h1>
+ <p class="muted">สไลด์ 246–272 · บันทึกการเรียน 22 พ.ย. 2026</p>
+ <p>ภัยคุกคามบนคลาวด์มักขับเคลื่อนด้วย control plane และ identity ผู้โจมตีใช้ API, IAM, configuration และ automation เป็นพื้นผิวหลัก</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>ภัยที่เน้นสุดคือ misconfiguration: storage หรือ security group เปิดกว้าง (0.0.0.0/0), ฐานข้อมูลเปิดสู่อินเทอร์เน็ต แค่สแกนก็เห็นข้อมูล</li><li>ภัย 11 ข้อ: misconfiguration, insecure API, credential/secret, excessive privilege, account hijacking, data exposure, insider, weak isolation, DoS/denial of wallet, supply chain, logging ไม่พอ</li><li>Secret ในโค้ด image สคริปต์ environment variable เสี่ยงมาก ใช้ secret manager และ secret scanning</li><li>เมื่อ key รั่ว: ปิดใช้ key → ตรวจว่ากี่ตัวและสิทธิ์อะไร → ดู log การเรียก API → หาต้นทางการรั่ว</li><li>สรุปเป็นเมทริกซ์: ภัย → plane → หลักฐาน → control หลัก/เสริม</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Misconfiguration</span> <span class="chip">Credential leak</span> <span class="chip">Excessive privilege</span> <span class="chip">Denial of wallet</span> <span class="chip">Log retention</span> <span class="chip">Threat chain</span> <span class="chip">Preventive / Detective / Response</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>นาทีที่ 15–120 สอนสไลด์ครบ 28 หน้า โดยนาทีที่ 79–108 เป็น Classroom Exercise: Diagnose the Threat Chain แล้วต่อด้วย Knowledge Check, Summary Matrix และ Key Takeaways</div>
+ 
+<article class="card unit" id="l13-1" data-id="l13-1">
+ <header class="uh"><h3><span class="chip">1</span>Threat landscape, Misconfiguration และ Insecure API</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 246–250</span><button class="btn alt read" data-read="l13-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายกรอบคิด asset → exposure → identity → action → data → impact → evidence</li><li>ระบุแนวป้องกัน ตรวจจับ และแก้ไข misconfiguration</li></ul>
+ <div class="ub"><p>การเข้าถึงเบื้องต้นมักเริ่มจาก <b>identity, API หรือจุดอ่อนของ configuration</b> ผลกระทบขึ้นกับ blast radius ความอ่อนไหวของข้อมูล และความเร็วในการตรวจพบ</p>
+    <p><b>Threat 1 Misconfiguration:</b> provider capability + customer configuration = ผลลัพธ์ความปลอดภัยจริง เช่น object storage หรือ snapshot เปิด public, firewall เปิดกว้าง, database เปิดสู่ Internet, IaC template ที่ deploy ค่าที่ไม่ปลอดภัยซ้ำ ๆ</p>
+    <table><thead><tr><th>Prevent</th><th>Detect</th><th>Correct</th></tr></thead><tbody><tr><td>Policy-as-code, guardrail, ค่าเริ่มต้นแบบ private และเข้ารหัส</td><td>Configuration monitoring, alert เมื่อเปิด public, drift detection</td><td>Auto remediation, แจ้งเจ้าของ, rollback, ข้อยกเว้นหมดอายุ</td></tr></tbody></table>
+    <p><b>Threat 2 Insecure API:</b> broken object/function-level authorization, token อายุยาว, ไม่ validate input, response เปิดเผยเกินจำเป็น, ไม่ throttle หรือไม่มี audit trail คำถาม 4 ข้อ: ใครเรียกได้ · ทำอะไรได้ · เร็วแค่ไหน · มีหลักฐานอะไร</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์อธิบายผลกระทบจาก misconfiguration ว่าขึ้นกับสิทธิ์ที่เกี่ยวข้อง (สิทธิ์ระดับ admin กระทบสูง ผู้ใช้ทั่วไปต่ำกว่า) และจำนวนทรัพยากรที่เกี่ยวข้อง คือ blast radius รวมกับความเร็วในการ detect ถ้าไม่ดู log เลย ผู้โจมตีอาจฝังรากอยู่ในระบบนานและข้อมูลถูกส่งออกจำนวนมาก</div></div>
+</article>
+<article class="card unit" id="l13-2" data-id="l13-2">
+ <header class="uh"><h3><span class="chip">2</span>Credentials, Excessive privilege และ Account hijacking</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 251–253, 267</span><button class="btn alt read" data-read="l13-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายห่วงโซ่ความเสี่ยงของ credential</li><li>เชื่อมสิทธิ์กับ blast radius</li><li>ระบุมาตรการป้องกัน account hijacking</li></ul>
+ <div class="ub"><p><b>Threat 3 Credential:</b> leak → use → expand → persist → exfiltrate แหล่งรั่ว เช่น key ฝังใน source code/IaC, secret ใน image หรือ environment variable, credential ใน log/ticket/screenshot, CI/CD token สิทธิ์เกิน, access key ที่ไม่ rotate รูปแบบที่แนะนำ: <b>workload identity + secret manager + short-lived token + secret scanning อัตโนมัติ</b></p>
+    <p><b>Threat 4 Excessive privilege:</b> developer เป็น admin ในทุก production account, workload อ่าน storage หรือ secret ได้ทั้งหมด, pipeline แก้ IAM ได้, permission สะสมตามเวลา, ไม่แยก admin/auditor/key manager หลักการ: ให้สิทธิ์ตามงาน ขอบเขต และเวลา</p>
+    <p><b>Threat 5 Account hijacking:</b> phishing, session cookie/refresh token ที่ถูกขโมย, credential stuffing, MFA fatigue, SSO ถูกบุกรุก มาตรการ: phishing-resistant MFA, conditional access, ตรวจ impossible travel, ยกเลิก session, device trust, privileged access workflow</p>
+    <p>สูตรจัดลำดับความเสี่ยง (สไลด์ 267): <b>Risk = likelihood × impact × exposure duration × detection gap</b></p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์สอนให้ดูสิทธิ์เป็นฐานของผลกระทบ: ให้สิทธิ์ตามงาน ตามขอบเขต ตามเวลาและสภาพแวดล้อม และตรวจสอบว่ามีการใช้งานจริงหรือไม่ (ไม่ใช่ให้สิทธิ์ไว้จนกว่าจะหมดอายุ)</div></div>
+</article>
+<article class="card unit" id="l13-3" data-id="l13-3">
+ <header class="uh"><h3><span class="chip">3</span>Data exposure, Isolation, Insider, DoS/DoW, Supply chain, Logging</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 254–259</span><button class="btn alt read" data-read="l13-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>จำแนกภัยที่ 6–11</li><li>เชื่อม control กับภัยแต่ละประเภท</li></ul>
+ <div class="ub"><table><thead><tr><th>ภัย</th><th>ตัวอย่าง</th><th>แนวควบคุม</th></tr></thead><tbody>
+    <tr><td>6 Data exposure</td><td>bucket หรือ link public, สำเนาใน log/queue/cache/analytics, cross-region replica</td><td>จัดประเภทข้อมูลก่อน แล้วบังคับ access, encryption, monitoring, retention, deletion</td></tr>
+    <tr><td>7 Weak isolation</td><td>dev และ prod ใช้ account หรือ key ร่วมกัน, namespace ไม่ใช่ security boundary</td><td>แยก account/network/workload boundary</td></tr>
+    <tr><td>8 Insider</td><td>ผู้ดูแลคัดลอกข้อมูลก่อนลาออก, ปิด logging แล้วไม่เปิดคืน, contractor ยังมีสิทธิ์</td><td>Prevent least privilege + approval · Detect logs/anomaly · Limit segmentation/DLP · Respond</td></tr>
+    <tr><td>9 DoS / Denial of wallet</td><td>request flood, autoscaling สร้างค่าใช้จ่ายสูง</td><td>DDoS protection, WAF, rate limit, queue, budget, quota, cost anomaly alert</td></tr>
+    <tr><td>10 Supply chain</td><td>dependency, base image, CI/CD runner, IaC module</td><td>SBOM, signed artifact, dependency scanning, provenance, pipeline สิทธิ์ต่ำ</td></tr>
+    <tr><td>11 Inadequate logging</td><td>ไม่เปิด log ทุก account/region, retention สั้น, log ลบได้, ไม่ correlate</td><td>เปิด รวมศูนย์ ป้องกัน และเก็บนานพอ</td></tr></tbody></table>
+    <div class="callout"><b class="t">ห้องเรียน</b>การเฝ้าดู log สำคัญมากตอนเกิดเหตุ ถ้าไม่มี จะไม่รู้ว่าใครทำอะไรไปแล้ว ผู้วิเคราะห์ที่เป็นผู้โจมตีเองเข้าถึงได้เพียงบางส่วนของหลักฐาน</div></div>
+</article>
+<article class="card unit" id="l13-4" data-id="l13-4">
+ <header class="uh"><h3><span class="chip">4</span>Scenario, การแมปกับ plane และรูปแบบ control</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 260–271</span><button class="btn alt read" data-read="l13-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ไล่ attack chain ของกรณี leaked credential</li><li>แมปภัยเข้ากับ plane</li><li>จำแนก preventive, detective, response</li></ul>
+ <div class="ub"><p><b>Scenario 1:</b> secret leak → API access → privilege use → data exposure → evidence tampering ควรป้องกันด้วย secret scanning, workload identity, short-lived credential, least privilege และควรตรวจจับด้วย API ผิดปกติ, impossible travel, การใช้ credential ใหม่, bulk storage access, log-tamper alert</p>
+    <p><b>Scenario 2:</b> API ตรวจตัวตนแต่ไม่ authorize รายวัตถุ → enumeration → ดึงข้อมูลจำนวนมาก → ผลกระทบด้าน privacy ควรมี object-level authorization, rate limit, anomaly detection และ data-access log</p>
+    <div class="scroll"><table><thead><tr><th>Plane</th><th>ภัย</th><th>หลักฐาน</th><th>Control</th></tr></thead><tbody>
+    <tr><td>Management</td><td>account hijack, IAM abuse, ปิด log</td><td>API audit log, identity log</td><td>MFA, least privilege, approval</td></tr>
+    <tr><td>Control</td><td>เปลี่ยน orchestrator, route/policy drift</td><td>controller log, config history</td><td>admission policy, change control</td></tr>
+    <tr><td>Data</td><td>API exploit, data theft, DoS</td><td>app log, DB log, flow log</td><td>authZ, encryption, WAF, DLP</td></tr></tbody></table></div>
+    <div class="callout"><b class="t">ห้องเรียน (เชื่อม Lecture 9)</b>การโจมตีเดียวข้ามได้หลาย plane เช่น credential ที่ถูกขโมย เริ่มที่ identity ใช้ management plane แก้ control แล้วส่งผลถึง data plane</div>
+    <p>Incident response ในคลาวด์: classify/scope → contain (ปิด/หมุน credential, ยกเลิก session, ถอด public route, กักกัน workload) → eradicate → recover (ตรวจ IAM, network, encryption, logging, backup) พร้อมเก็บ immutable log</p></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l14" hidden>
+ <h1>Lecture 14: Foundational Cloud Security Controls</h1>
+ <p class="muted">สไลด์ 273–302 · บันทึกการเรียน 29 พ.ย. 2026</p>
+ <p>control พื้นฐานที่ใช้ซ้ำได้ ลด blast radius และทำให้ความปลอดภัยทำซ้ำได้ด้วยความเร็วระดับคลาวด์ ได้แก่ cryptography, IAM, network, inspection, geofencing, sanitization, isolation, patching, hardening และ immutable infrastructure</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>Data sanitization: จำแนกและหาสำเนาทั้ง log, backup, snapshot แล้วลบ/ทำลาย และขอหลักฐานจากผู้ให้บริการ</li><li>Isolation: VM แยกด้วย hypervisor ส่วน container ใช้ kernel ร่วม ต้องเสริม image scanning, จำกัดสิทธิ์, network policy, admission control</li><li>Patching: inventory → scan → จัดลำดับตามความเสี่ยงและการเปิดสู่ Internet → patch → verify; ผู้ให้บริการ patch ชั้นของเขา ลูกค้า patch ชั้นของตน</li><li>Immutable infrastructure: แก้ที่ IaC/image แล้ว redeploy ลด drift ไม่มี snowflake server rollback ง่าย</li><li>ไม่ใช้ control เดียว ต้องหลายชั้นร่วมกัน</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Data sanitization</span> <span class="chip">VM vs container isolation</span> <span class="chip">Patch / vulnerability management</span> <span class="chip">Immutable infrastructure</span> <span class="chip">Image provenance</span> <span class="chip">Crypto &amp; key management</span> <span class="chip">IAM / network / traffic inspection</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>บันทึกเริ่มช้า (ยาว 1 ชม. 39 น.) ส่วน crypto, key management, IAM, network ไม่อยู่ในวิดีโอ จึงอิงสไลด์ ส่วนที่สอนในวิดีโอคือ Data Sanitization ถึง Scenario Student Portal</div>
+ 
+<article class="card unit" id="l14-1" data-id="l14-1">
+ <header class="uh"><h3><span class="chip">1</span>Cryptography และ Key Management</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 275–279</span><button class="btn alt read" data-read="l14-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>วางตำแหน่ง control ตามประเภทและอธิบาย defense-in-depth</li><li>อธิบายวงจรชีวิตและตัวเลือกของ key</li></ul>
+ <div class="ub"><p>Control มี 4 ประเภท: <b>Preventive</b> หยุดก่อนเกิด · <b>Detective</b> เผยกิจกรรมผิดปกติ · <b>Corrective</b> ฟื้นสภาพปลอดภัย · <b>Evidentiary</b> พิสูจน์การทำงาน ใช้ซ้อนกันหลายชั้น (identity, network, inspection, workload, data, recovery) เพราะไม่มี control ใดสมบูรณ์ ความล้มเหลวที่พบบ่อย: workload เข้ารหัสแต่เปิด public หรือ patch แล้วแต่สิทธิ์เกิน</p>
+    <p><b>Cryptography</b> ปกป้อง data at rest, in transit และ in use (confidential computing) การเข้ารหัสต้องมี key management ที่ดี ไม่เช่นนั้น IAM ที่สิทธิ์เกินยังเปิดทางถอดรหัสได้</p>
+    <p><b>Key lifecycle:</b> ใครเป็นเจ้าของ key policy · ใครใช้ถอดรหัสได้ · log การใช้ key เก็บอย่างไร · rotate บ่อยแค่ไหน และถ้า disable key จะกระทบอะไร ใช้ KMS/HSM กลาง แยก key administrator ออกจาก key user ใช้ credential ชั่วคราว และเฝ้าดูการเปลี่ยน key policy</p>
+    <p><b>Envelope encryption:</b> data key เข้ารหัสข้อมูล แล้ว KMS key เข้ารหัส data key ตัวเลือก: provider-managed (ภาระต่ำ ควบคุมน้อย), customer-managed, BYOK, และ external/hold-your-own-key (แยกชัดสุดแต่ซับซ้อนด้านความพร้อมใช้งาน)</p></div>
+</article>
+<article class="card unit" id="l14-2" data-id="l14-2">
+ <header class="uh"><h3><span class="chip">2</span>IAM, Network, Traffic inspection และ Geofencing</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 280–288</span><button class="btn alt read" data-read="l14-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายบทบาทของ identity เป็น perimeter ใหม่</li><li>ออกแบบ segmentation และเลือกเครื่องมือตรวจสอบทราฟฟิก</li><li>ใช้ geofencing อย่างเหมาะสม</li></ul>
+ <div class="ub"><p>บนคลาวด์ <b>identity มักแทนเครือข่ายภายในเป็นจุดบังคับใช้หลัก</b> วงจร IAM: joiner → mover → leaver → reviewer และต้องเก็บหลักฐาน (บันทึกอนุมัติ, MFA log)</p>
+    <p><b>Network:</b> security group/NSG กรองตาม protocol, port, source, destination แบ่ง 4 zone: public (เฉพาะ load balancer/edge) · application (รับจาก front end ที่อนุมัติ) · data (private endpoint) · management (bastion/PAM/zero-trust access)</p>
+    <table><thead><tr><th>เครื่องมือ</th><th>หน้าที่</th></tr></thead><tbody><tr><td>WAF</td><td>บล็อกการโจมตีเว็บทั่วไป</td></tr><tr><td>API gateway</td><td>authentication, authorization, throttling, schema validation, logging</td></tr><tr><td>IDS/IPS</td><td>ตรวจหรือบล็อกรูปแบบเครือข่ายที่น่าสงสัย</td></tr><tr><td>Proxy / egress</td><td>จำกัดและ log ปลายทางขาออก</td></tr><tr><td>Service mesh</td><td>mTLS, service identity, traffic policy</td></tr><tr><td>DLP / CASB</td><td>ตรวจข้อมูลที่เคลื่อนที่</td></tr></tbody></table>
+    <div class="callout"><b class="t">ห้องเรียน: Geofencing</b>อาจารย์ยกตัวอย่างการใช้ proxy ข้ามประเทศ ซึ่งเสี่ยงต่อการถูกบล็อก และตั้งคำถามว่าจุดเชื่อมต่อ (endpoint/termination point) อยู่ที่ใด สไลด์สรุปว่า IP geofencing อย่างเดียวไม่พอ ต้องบังคับใช้ที่ทั้ง provisioning, access และ data lifecycle (allowed region, replica/backup location, partner/support access) พร้อมข้อยกเว้นที่อนุมัติและหมดอายุ</div></div>
+</article>
+<article class="card unit" id="l14-3" data-id="l14-3">
+ <header class="uh"><h3><span class="chip">3</span>Data sanitization และ Isolation</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 289–293</span><button class="btn alt read" data-read="l14-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>วางแผนวงจร sanitization ให้ครอบคลุมทุกสำเนา</li><li>เปรียบเทียบ hypervisor, container และ serverless isolation</li></ul>
+ <div class="ub"><p><b>Sanitization lifecycle:</b> Classify → Locate → Retain → Delete (overwrite, crypto-erase, destroy) → Verify วิธีต้องสอดคล้องกับความอ่อนไหว สื่อจัดเก็บ รูปแบบบริการ และกฎระเบียบ ครอบคลุม primary storage, backup, snapshot, log, cache, temp file, support export, analytics copy และเก็บหลักฐาน (รายงาน lifecycle job, บันทึกการลบหรือปิด key)</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>การเก็บ log นานเกินจำเป็นก็เป็นภาระ ให้เก็บเฉพาะที่จำเป็นและเป็นหลักฐานได้ อาจารย์ยังพูดถึงการ masking (ปรับค่าอย่างไม่ให้ย้อนกลับได้ง่าย), synthetic data สำหรับทดสอบ (ข้อมูลเสมือนจริงแต่ไม่ใช่ข้อมูลจริง), การควบคุมใครส่งออกข้อมูลได้ และการลบสำเนาในที่สำรองด้วย</div>
+    <p><b>Isolation:</b> hypervisor แยก VM ด้วย boundary ที่ provider ดูแล ส่วน <b>container</b> ใช้ shared host kernel ด้วย namespace, cgroup, capability และ seccomp/AppArmor/SELinux จึงเบากว่าแต่ไม่เทียบเท่า VM ควรเสริมด้วย image trust (signed image, registry ที่เชื่อถือ, SBOM), runtime privilege (ห้าม privileged/root), network policy, secret handling, admission policy และ observability</p></div>
+</article>
+<article class="card unit" id="l14-4" data-id="l14-4">
+ <header class="uh"><h3><span class="chip">4</span>Patching, Hardening, Immutable infrastructure และ Scenario</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 294–302</span><button class="btn alt read" data-read="l14-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบาย workflow ของ patch และ baseline</li><li>อธิบาย pipeline: build → scan → sign → deploy → observe</li><li>ใช้ checklist ประเมิน control พื้นฐาน</li></ul>
+ <div class="ub"><p><b>Patching:</b> ความรับผิดชอบขึ้นกับ control boundary: provider patch ฮาร์ดแวร์ hypervisor และ platform ที่ provider ดูแล ส่วนลูกค้า patch guest OS, custom image, application, library และ container image workflow: inventory → scan → prioritize → patch → verify</p>
+    <p><b>Hardening:</b> ปิดบริการ พอร์ต โปรโตคอลและบัญชีที่ไม่จำเป็น ใช้ baseline ทำซ้ำได้ทุก region/account/cluster และเฝ้า drift</p>
+    <p><b>Immutable infrastructure:</b> สร้างจาก approved image แล้ว redeploy แทนการ patch บนเครื่อง ลด drift, snowflake server และ emergency fix ที่ข้าม review pipeline: Source/IaC → Build → Scan (vuln, secret, package) → Sign → Deploy (policy gate) → Observe (drift, runtime) ปฏิเสธ image ที่มีช่องโหว่ร้ายแรงหรือไม่ได้ลงนาม</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์เตือนว่าไม่ควรมีการ login เข้า production server ไปแก้โดยไม่มีเอกสาร ควรสร้าง image ที่ดีก่อนแล้ว deploy อัตโนมัติ (shift left) ไม่ฝัง secret ใน image หรือ config และสแกนก่อน deploy ถ้าไม่ปลอดภัยก็ปฏิเสธ รวมทั้งต้องมี audit log, alert และ policy detection</div>
+    <p><b>Scenario (สไลด์ 298):</b> student portal ใช้ API gateway, container, managed database, object storage และ serverless job มีการวางชั้น IAM · Network · Data · Workload · Baseline · Evidence ครบ</p></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-l15" hidden>
+ <h1>Lecture 15: Least Privilege และ Defense in Depth</h1>
+ <p class="muted">สไลด์ 304–361 · Least Privilege และ Defense in Depth · บันทึกการเรียน 6 ธ.ค. 2026</p>
+ <p>คลาวด์ทำให้ความเสี่ยงด้านสิทธิ์สูงขึ้น เพราะ API ทำให้ทรัพยากรเปลี่ยนได้เร็ว ตัวตนข้ามหลายบัญชี และมี automation ที่ต้องมีสิทธิ์</p>
+ <div class="card one"><h2>สรุป 1 นาที</h2><ul><li>Least privilege: ให้สิทธิ์เฉพาะที่จำเป็น ตัดสินจาก subject + action + resource + context (เวลา อุปกรณ์ ตำแหน่ง)</li><li>ออกแบบ role ตามหน้าที่ อย่าใช้ built-in role กว้างเพื่อความสะดวก แยก admin กับใช้งานทั่วไป ทบทวนเป็นรอบ</li><li>Separation of duties: คนขอ คนอนุมัติ คนตรวจต้องเป็นคนละคน; key administrator ไม่ควรถอดรหัสข้อมูลเอง</li><li>Guardrail/permission boundary กั้นเพดาน; JIT ให้สิทธิ์ชั่วคราว; break-glass ต้องมีเกณฑ์ ล็อก และทบทวน</li><li>Defense in Depth: สมมติว่าการป้องกันอาจพลาด ใช้ preventive + detective + corrective ซ้อนกันหลายชั้น (Identity → Network → Workload → Application → Data → Monitoring → Governance → Recovery)</li></ul></div>
+ <div class="card"><h3>คำที่ควรจำ</h3><p><span class="chip">Access decision</span> <span class="chip">RBAC / ABAC</span> <span class="chip">JIT / PAM</span> <span class="chip">Separation of duties</span> <span class="chip">Break-glass</span> <span class="chip">Guardrail / permission boundary</span> <span class="chip">Defense in Depth</span> <span class="chip">Blast radius</span></p></div>
+ <div class="callout"><b class="t">สิ่งที่สอนในคาบ (จากวิดีโอ)</b>สอนสไลด์ Least Privilege (นาทีที่ 6–70) และ Defense in Depth (100–134) หลัง 136 นาทีเป็นหน้าต่าง Teams คุยปิดคาบ</div>
+ 
+<article class="card unit" id="l15-1" data-id="l15-1">
+ <header class="uh"><h3><span class="chip">1</span>แนวคิดหลักและ Access decision model</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 305–308</span><button class="btn alt read" data-read="l15-1" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>นิยาม least privilege</li><li>อธิบายแบบจำลองการตัดสินใจเข้าถึง</li><li>กำหนดขอบเขตสิทธิ์ 5 มิติ</li></ul>
+ <div class="ub"><p><b>Least privilege</b> คือให้สิทธิ์ขั้นต่ำที่จำเป็นต่องานที่อนุมัติ: ไม่เกินและไม่เร็วเกิน ไม่นานเกิน ไม่กว้างเกิน (minimum actions, resources, time, context)</p>
+    <p>ทำไมสำคัญกว่าบนคลาวด์: API ทำให้ infrastructure เปลี่ยนเร็ว การสร้างหรือลบทรัพยากรทำได้ในระดับ scale ตัวตนข้ามหลาย account/service/region และ automation ต้องการสิทธิ์ สายโซ่ผลกระทบ: credential → API access → privilege use → data/cost impact</p>
+    <p><b>Access decision model:</b> Subject · Action · Resource · Context · Evidence คำถามทบทวน: ใครขอ ต้องทำ action ใดแน่ ขอบเขตทรัพยากรใด เงื่อนไขใดต้องเป็นจริง และ log ใดพิสูจน์ได้</p>
+    <p><b>ขอบเขต 5 มิติ:</b> action (ระบุเฉพาะ ไม่ใช้ wildcard) · resource (ระบุชื่อ) · environment (แยก dev/test/prod) · time (ชั่วคราว) · condition (MFA, อุปกรณ์ที่เชื่อถือ, เครือข่ายที่อนุมัติ, ticket)</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ให้ดู 3 อย่างก่อนให้สิทธิ์: สิทธิ์นั้นกระทบกว้างแค่ไหน (blast radius) ทำอะไรต่อได้ และตรวจพบได้เร็วแค่ไหน แล้วจึงตัดสินว่าอะไรเป็น operation ปกติ อะไรควรต้องอนุมัติ</div></div>
+</article>
+<article class="card unit" id="l15-2" data-id="l15-2">
+ <header class="uh"><h3><span class="chip">2</span>Human identity, Workload identity, RBAC และ ABAC</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 309–313</span><button class="btn alt read" data-read="l15-2" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>กำหนด control สำหรับตัวตนของคนและของระบบ</li><li>เลือกใช้ RBAC และ ABAC ร่วมกัน</li></ul>
+ <div class="ub"><p><b>Human identity:</b> ใช้ federation กลาง บังคับ MFA โดยเฉพาะบทบาทสิทธิ์สูง กำหนดบทบาทผ่าน group แยกบัญชีผู้ดูแลออกจากบัญชีทั่วไป และทบทวนสิทธิ์ partner/contractor พร้อมถอนสิทธิ์เมื่อสิ้นสุดงาน</p>
+    <p><b>Workload identity:</b> application, VM, container, function และ CI/CD pipeline ต้องมีสิทธิ์ การฝัง static secret ในโค้ด image หรือ config เสี่ยงสูง ควรใช้ managed identity, service role, federation และ short-lived token ให้แต่ละ workload ได้เฉพาะสิทธิ์ที่จำเป็น และเฝ้าดูแยกจากการกระทำของผู้ดูแลที่เป็นคน</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ย้ำว่า static secret ในโค้ด image และ configuration ไม่ควรทำ ควรให้ workload ขอ token ชั่วคราวและออกให้เฉพาะฟังก์ชันที่ต้องใช้ ไม่ให้สิทธิ์ถาวร</div>
+    <div class="grid g2"><div class="card"><h3>RBAC</h3><p>สิทธิ์ตามหน้าที่งาน ใช้ group ทำให้อธิบายและตรวจสอบง่าย เหมาะกับงานที่มั่นคง ความเสี่ยง: บทบาท built-in กว้างเกิน</p></div>
+    <div class="card"><h3>ABAC</h3><p>ตัดสินจาก attribute ของผู้ใช้ ทรัพยากร action และสภาพแวดล้อม (แผนก, project, tag, region, สถานะอุปกรณ์, เวลา) ต้องมีวินัยด้าน tag และ governance</p></div></div>
+    <p>ใช้ร่วมกัน: RBAC เป็นพื้นฐานหน้าที่ แล้วเพิ่มเงื่อนไข ABAC เพื่อจำกัดว่า ที่ไหน เมื่อไร และกับทรัพยากรใด</p></div>
+</article>
+<article class="card unit" id="l15-3" data-id="l15-3">
+ <header class="uh"><h3><span class="chip">3</span>JIT, PAM, Separation of duties, Break-glass และ Guardrail</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 314–318</span><button class="btn alt read" data-read="l15-3" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายและประเมินประโยชน์ของ JIT</li><li>ใช้ separation of duties และ break-glass อย่างเหมาะสม</li><li>ใช้ permission boundary เป็นเพดาน</li></ul>
+ <div class="ub"><p><b>JIT:</b> Request → Approve → Activate → Expire สิทธิ์ยกระดับไม่ได้เปิดถาวร ผู้ใช้ขอสำหรับงานและระยะเวลาเฉพาะ อาจต้องมีเหตุผล ticket MFA และการอนุมัติ session ถูก log และหมดอายุอัตโนมัติ เช่น DBA ได้สิทธิ์เขียน production 45 นาทีสำหรับงานบำรุงรักษาที่อนุมัติ</p>
+    <p><b>PAM:</b> แยกบัญชีธรรมดาออกจากบัญชีผู้ดูแล ใช้ MFA แบบ phishing-resistant บันทึก session และ management API alert เมื่อมีการให้สิทธิ์ สวม role เปลี่ยน key policy หรือปิด log</p>
+    <p><b>Separation of duties:</b> ไม่ให้บุคคลเดียวควบคุมกระบวนการสำคัญทั้งสาย แยก request, approve, implement, audit เช่น key administrator ไม่ควร decrypt ข้อมูลได้เอง</p>
+    <p><b>Break-glass:</b> ใช้เมื่อเหตุร้ายแรงหรือ identity provider ล้ม บัญชีป้องกันเข้มและแทบไม่ใช้ เฝ้าติดตามหนัก มีเกณฑ์เปิดใช้ทบทวนหลังใช้ และทดสอบเป็นระยะ</p>
+    <p><b>Permission boundary และ guardrail:</b> นโยบายของแต่ละ role ไม่พอ ระดับองค์กรควรกำหนดเพดาน เช่นสร้าง VM เฉพาะภูมิภาคที่อนุมัติ แล้วบล็อกสิทธิ์อันตรายแม้ผู้ดูแลท้องถิ่นพยายามให้</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์แยกให้เห็นว่าการดำเนินงานปกติ (เช่นอ่านอย่างเดียว) ควรให้ได้ปกติ ส่วนงานอย่าง admin บน production ควรเป็นสิทธิ์ชั่วคราวต้องผ่านการอนุมัติ และพูดถึง emergency/break-glass access ที่ต้องกำหนดวิธีเข้าถึงไว้ล่วงหน้า</div></div>
+</article>
+<article class="card unit" id="l15-4" data-id="l15-4">
+ <header class="uh"><h3><span class="chip">4</span>Least privilege ตามแพลตฟอร์ม</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 319–324</span><button class="btn alt read" data-read="l15-4" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ใช้ least privilege กับ IaaS, PaaS/serverless, SaaS, Kubernetes</li><li>จำกัดสิทธิ์ data, key และ network</li></ul>
+ <div class="ub"><table><thead><tr><th>แพลตฟอร์ม</th><th>แนวทาง</th></tr></thead><tbody>
+    <tr><td>IaaS</td><td>แยก cloud admin ออกจาก guest OS admin จำกัดสิทธิ์ snapshot/disk export ใช้ bastion หรือ zero-trust access แทน VPN สาธารณะ และต้องอนุมัติการแก้ firewall production</td></tr>
+    <tr><td>PaaS / Serverless</td><td>สร้าง role แคบ ๆ หนึ่งชุดต่อหนึ่งฟังก์ชัน ระวัง environment variable และ pipeline ที่เปิดเผย secret และ event trigger ที่ทำให้เกิดการเข้าถึงหรือค่าใช้จ่ายโดยไม่ตั้งใจ</td></tr>
+    <tr><td>SaaS</td><td>SSO + MFA ทุกสิทธิ์สูง จำกัด global admin ใช้ scoped admin role ทบทวนการแชร์ภายนอก guest user และ OAuth app</td></tr>
+    <tr><td>Kubernetes</td><td>namespace + RBAC ไม่ใช้ cluster-admin นอกงานพิเศษ รัน non-root บล็อก privileged container และ host mount ด้วย policy</td></tr>
+    <tr><td>Data และ key</td><td>จัดประเภทก่อน แยก read/write/export/delete/share จำกัด bulk export แยก key admin กับ key usage log decrypt และการเปลี่ยน key policy</td></tr></tbody></table>
+    <p><b>Network least privilege:</b> security group เปิดเฉพาะที่จำเป็น ไม่เปิดพอร์ตจัดการให้สาธารณะ แบ่ง zone และควบคุม east-west และ egress อนุญาต HTTPS ที่ edge และ app→database ตามพอร์ต แต่บล็อก Internet→database โดยตรง</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ให้ใช้ security group หรือ firewall rule จำกัด inbound ไม่ให้ database เข้าถึงจากภายนอกตรง ๆ และใช้ log/flow log เพื่อ visibility รวมทั้งกักกัน workload และบล็อกการส่งข้อมูลไปยังปลายทางผิดปกติ</div></div>
+</article>
+<article class="card unit" id="l15-5" data-id="l15-5">
+ <header class="uh"><h3><span class="chip">5</span>Entitlement lifecycle, Review, Monitoring และ Automation</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 325–330</span><button class="btn alt read" data-read="l15-5" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายวงจร Request → Approve → Grant → Use → Review → Remove</li><li>วางแผน review และ monitoring</li><li>ใช้ automation ช่วย least privilege</li></ul>
+ <div class="ub"><p><b>Lifecycle:</b> Request (มีเหตุผลทางธุรกิจ) → Approve (เจ้าของข้อมูลหรือบริการยืนยัน) → Grant (ผ่าน role/policy) → Use (log และเฝ้าดู) → Review (ยังเหมาะสมหรือไม่) → Remove (เมื่อไม่จำเป็น)</p>
+    <p><b>Periodic review:</b> ตรวจสิทธิ์ของคน, ผู้ดูแลสิทธิ์สูง, break-glass, workload identity/service account/API token, ผู้ใช้ภายนอก/SaaS guest/OAuth app, สิทธิ์ที่ไม่ใช้, identity ที่ไม่มีการใช้และ key เก่า ส่งให้ data owner หรือ service owner ตรวจ เปรียบเทียบสิทธิ์ที่ให้กับการใช้งานจริง ถอนที่ไม่ใช้หรือไม่มีเหตุผล และบันทึกการอนุมัติ การถอน ข้อยกเว้น</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>บางทีเราไม่รู้ว่าผู้ใช้ยังต้องการสิทธิ์นั้นหรือไม่ จึงควรให้เจ้าของข้อมูลหรือบริการช่วยดู สิทธิ์ที่ใช้ปีละครั้งก็ยังมีเหตุผลได้ ให้ถอนเมื่อไม่ใช้และไม่มีเหตุผลรองรับ พร้อมเอกสารและข้อยกเว้น</div>
+    <p><b>Monitoring:</b> การให้สิทธิ์ระดับสูงใหม่, การใช้สิทธิ์สำคัญครั้งแรก, สวม role จากที่ผิดปกติ, bulk read/export/snapshot/decrypt, สร้าง access key/service principal/OAuth grant ใหม่, พยายามปิด log หรือแก้ key policy</p>
+    <p><b>Automation:</b> ใช้ IaC module ที่มี IAM pattern อนุมัติแล้ว สแกน policy หา wildcard, public trust และเส้นทาง privilege escalation สร้างสิทธิ์จาก template และใช้การวิเคราะห์เพื่อถอนสิทธิ์ที่ไม่ใช้ เพราะ <i>manual least privilege does not scale</i></p>
+    <div class="callout"><b class="t">Scenario สไลด์ 329</b>แพลตฟอร์ม analytics ข้อมูลนักศึกษา: ที่ปรึกษาเห็นเฉพาะนักศึกษาที่ได้รับมอบหมาย นักวิจัยได้ชุดข้อมูลที่ de-identify ตามอนุมัติ ETL อ่านเฉพาะ storage ที่อนุมัติ เจ้าของข้อมูลอนุมัติกฎ และทบทวนสิทธิ์ทุกภาคเรียน</div></div>
+</article>
+<article class="card unit" id="l15-6" data-id="l15-6">
+ <header class="uh"><h3><span class="chip">6</span>Defense in Depth: แนวคิดและ control 3 ชนิด</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 332–336, 345–347</span><button class="btn alt read" data-read="l15-6" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายว่าทำไม control เดียวไม่พอ</li><li>แยก preventive, detective และ corrective control</li><li>ใช้หลักว่าทุกข้อสมมติด้านความปลอดภัยต้องมี backup layer และแหล่งหลักฐาน</li></ul>
+ <div class="ub"><p><b>Defense in depth</b> คือการใช้หลาย control ที่เป็นอิสระต่อกันและเสริมกัน เพื่อให้เมื่อชั้นหนึ่งล้มเหลวก็ไม่นำไปสู่การถูกเจาะทันที (สไลด์ 333) คำถามวิเคราะห์ของหัวข้อนี้คือ: ถ้า control นี้พัง อะไรหยุดผู้โจมตีต่อ อะไรตรวจจับ และเรากู้คืนอย่างไร</p>
+    <p><b>ลักษณะของการวางชั้น (layered design):</b> แต่ละ control ดูแลคนละช่วงของเส้นทางโจมตี · ไม่ผูกกับกลไก identity, network หรือแพลตฟอร์มเดียวกันทั้งหมด · มีหลักฐานเหลืออยู่แม้ชั้นแรกล้ม · กู้คืนต่อได้แม้ component หนึ่งถูกเจาะ</p>
+    <p><b>ผลกระทบบนคลาวด์:</b> ผู้โจมตีอาจใช้ API ที่ถูกต้องด้วย credential ที่ขโมยมา จึงต้องจำกัดอำนาจของ identity, การเข้าถึง resource, การเข้าถึงข้อมูล และการเคลื่อนที่หลังถูกเจาะ และทุกชั้นควรสร้าง telemetry ที่ใช้ได้</p>
+    <div class="grid g2"><div class="card"><h3>ถ้ามี MFA อย่างเดียว</h3><p>MFA อาจถูกเลี่ยงด้วยการขโมย token, consent phishing หรือขั้นตอนกู้บัญชีที่อ่อน ผู้โจมตียังใช้ session หรือ OAuth token ที่ valid ได้ จึงต้องมี control ที่จำกัดสิ่งที่บัญชีทำได้และตรวจจับความผิดปกติ</p></div>
+    <div class="card"><h3>ถ้ามีการเข้ารหัสอย่างเดียว</h3><p>การเข้ารหัสไม่หยุด identity ที่ได้รับอนุญาตจากการอ่านข้อมูลที่ถอดรหัสแล้ว ยังต้องมีสิทธิ์ของ key, นโยบายการเข้าถึงข้อมูล, monitoring และ DLP การเข้ารหัสป้องกันได้ภายใน threat model ของมันเท่านั้น</p></div></div>
+    <p><b>กฎ:</b> ทุกข้อสมมติด้านความปลอดภัยที่สำคัญต้องมี backup layer และแหล่งหลักฐาน (สไลด์ 334)</p>
+    <table><thead><tr><th>ชนิด</th><th>หน้าที่</th><th>ตัวอย่าง</th></tr></thead><tbody>
+    <tr><td><b>Preventive</b></td><td>หยุดหรือบล็อกกิจกรรมที่ไม่ปลอดภัยก่อนเกิดความเสียหาย ลดโอกาสและ blast radius</td><td>least privilege, network deny rule, policy-as-code, secure baseline, MFA, JIT, private endpoint, non-root container</td></tr>
+    <tr><td><b>Detective</b></td><td>ระบุพฤติกรรมน่าสงสัย การละเมิดนโยบาย และ control ที่ล้มเหลว ลด dwell time</td><td>audit log, alert, scan, anomaly detection, configuration drift, flow log, SIEM correlation</td></tr>
+    <tr><td><b>Corrective</b></td><td>คืนสถานะที่ปลอดภัยหลังเหตุหรือความล้มเหลว</td><td>revoke credential, isolate workload, rollback, restore backup, หมุน secret/key/token</td></tr></tbody></table>
+    <p>Defense in depth แข็งแรงที่สุดเมื่อแต่ละชั้นมีครบทั้งสามชนิด: ป้องกันเท่าที่ทำได้ ตรวจจับสิ่งที่หลุดผ่านมา และแก้ไขอย่างรวดเร็ว ตัวอย่าง public storage exposure: <b>Prevent</b> นโยบายบล็อก public bucket · <b>Detect</b> configuration monitor แจ้งเตือน · <b>Correct</b> automation ถอด public access และเปิด incident ticket (สไลด์ 335)</p>
+    <p><b>คำเตือนเรื่อง corrective (สไลด์ 347):</b> automation ที่เร็วมีประโยชน์ แต่ถ้าออกแบบไม่ดีอาจทำลายหลักฐานนิติวิทยาศาสตร์ ควรเก็บ snapshot, log, identity state และประวัติการเปลี่ยนแปลงก่อนล้างทำลายเมื่อทำได้ และ preventive control จะแข็งแรงที่สุดเมื่อฝังอยู่ในกระบวนการ provisioning, deployment และ identity workflow (สไลด์ 345)</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ย้ำว่าอย่าพึ่ง control เดียว ให้ใช้มาตรการที่ไม่ขึ้นต่อกัน และไม่จำเป็นต้องทำทุกเทคโนโลยีทั้งหมด ให้ดูความเหมาะสมกับงานแต่ละงาน อาจารย์ยกตัวอย่างว่า MFA ก็ถูกเลี่ยงได้ผ่าน token และเน้นว่า หากไม่มี control อื่นตามมา credential ที่ถูกขโมยอาจทำให้ข้อมูลเสียหายทั้งหมด</div></div>
+</article>
+<article class="card unit" id="l15-7" data-id="l15-7">
+ <header class="uh"><h3><span class="chip">7</span>ชั้นป้องกัน 8 ชั้นของสถาปัตยกรรมคลาวด์</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 336–344</span><button class="btn alt read" data-read="l15-7" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>ระบุ 8 ชั้น: identity, network, workload, application, data, monitoring, governance, recovery</li><li>ยกตัวอย่าง control ของแต่ละชั้น</li><li>อธิบาย RTO, RPO และการรักษาหลักฐานระหว่างกู้คืน</li></ul>
+ <div class="ub"><p>สไลด์ 336 วางชั้นป้องกันตามสถาปัตยกรรมคลาวด์ 8 ชั้น แต่ละชั้นมี control ของตัวเอง ทั้ง preventive, detective และ corrective</p>
+    <table><thead><tr><th>ชั้น</th><th>วัตถุประสงค์และ control หลัก</th><th>Detective / Corrective</th></tr></thead><tbody>
+    <tr><td><b>Identity</b> (337)</td><td>ยืนยันตัวตนคนและ workload อย่างแข็งแรง อนุญาตเฉพาะ action ขั้นต่ำ ลด blast radius สร้างหลักฐาน: MFA, least privilege, RBAC/ABAC, JIT, service-account control</td><td>ผิดปกติของการ login, log การสวม role, alert การยกระดับสิทธิ์, impossible travel / revoke session, ปิด key, ถอน role, หมุน secret</td></tr>
+    <tr><td><b>Network</b> (338)</td><td>จำกัดการเข้าถึงและการเคลื่อนที่: security group, firewall, private endpoint, segmentation แยกโซน public/app/data/management</td><td>flow log, IDS/IPS, proxy/WAF log, egress monitoring / quarantine workload, บล็อกปลายทางน่าสงสัย</td></tr>
+    <tr><td><b>Workload</b> (339)</td><td>VM: hardened image, patch, host firewall · Container: image scanning, signed artifact, non-root, ไม่ใช้ privileged · Serverless: role ที่จำกัด, dependency scanning, input validation, durable logging</td><td>telemetry ของ process/container/function / rebuild จาก known-good image ไม่ซ่อมด้วยมือ</td></tr>
+    <tr><td><b>Application</b> (340)</td><td>authentication/session, object-level authorization, business rule, input validation, API gateway, WAF, throttling, schema validation, secure SDLC</td><td>application log, API gateway log, data-access log, request ID / trace ID เชื่อมการกระทำกับ identity</td></tr>
+    <tr><td><b>Data</b> (341)</td><td>ปกป้องตลอด lifecycle: classification, encryption at rest/in transit, key policy และ separation of duties, DLP, masking, tokenization, minimization, retention/deletion</td><td>log การเข้าถึงข้อมูล, query ผิดปกติ, alert export ขนาดใหญ่, ตรวจ key use / ถอนสิทธิ์, ปิด key, restore จาก backup ที่ verified</td></tr>
+    <tr><td><b>Monitoring</b> (342)</td><td>ทำให้ control ที่ล้มเหลวมองเห็นได้: รวบรวม log จากทุกบัญชี region tenant workload เก็บใน central evidence store ป้องกันการแก้/ลบ correlate หลายสัญญาณ แจ้งเตือนการกระทำเสี่ยงสูง</td><td>ความล้มเหลวที่พบบ่อย: control แข็งแรงแต่พิสูจน์ไม่ได้ว่าเกิดอะไรหลังเหตุ เพราะ log ถูกปิด ไม่ครบ เก็บสั้น หรือผู้โจมตีเข้าถึงได้</td></tr>
+    <tr><td><b>Governance</b> (343)</td><td>ทำให้ความปลอดภัยทำซ้ำได้: policy, owner, ใครกำหนดค่า, ข้อยกเว้น (ใครรับความเสี่ยง), หลักฐานการปฏิบัติตาม; policy-as-code, baseline, tag เจ้าของ, review เป็นระยะ</td><td>ถ้าไม่มี governance defense in depth จะเป็นแค่แผนภาพครั้งเดียว</td></tr>
+    <tr><td><b>Recovery</b> (344)</td><td>สมมติว่าบาง control จะล้มเหลว: backup/snapshot, immutable rebuild, rollback plan, failover/DR exercise, incident runbook</td><td>ต้องรักษา log, snapshot, IAM state และ artifact ที่จำเป็นต่อการสอบสวน</td></tr></tbody></table>
+    <div class="grid g2"><div class="card"><h3>RTO</h3><p>Recovery Time Objective: บริการต้องกลับมาให้เร็วแค่ไหน</p></div><div class="card"><h3>RPO</h3><p>Recovery Point Objective: ยอมให้ข้อมูลสูญหายได้มากแค่ไหน</p></div></div>
+    <p><b>Tested recovery:</b> backup ที่ไม่เคยถูก restore เป็นเพียงข้อสมมติ ไม่ใช่ control ที่ผ่านการพิสูจน์ (สไลด์ 344)</p>
+    <p><b>อื่น ๆ ที่สไลด์เน้น:</b> network control ควรลด reachability ไม่ใช่เป็นการตัดสินความไว้วางใจเพียงอย่างเดียว (338) · workload ต้องทำซ้ำได้ ระบบ snowflake ที่แก้ด้วยมือทำให้ defense in depth อ่อนลง (339) · data protection ต้องตามไปทุกสำเนา ได้แก่ production, backup, log, export, cache และ analytics dataset (341)</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>อาจารย์ไล่ทีละชั้นพร้อมตัวอย่าง: identity ต้องมี MFA ไม่ใช่ username/password อย่างเดียว · network ใช้ security group จำกัด inbound ไม่ให้ database เข้าถึงจากอินเทอร์เน็ตตรง ๆ · application ห้ามเชื่อ input ของผู้ใช้ ต้อง validate เสมอ และการซ่อน API ไม่ช่วย เพราะผู้โจมตีตรวจโค้ดได้ · data ต้องคุ้มครองตลอดวงจร และข้อมูลที่ไม่จำเป็นอย่าเก็บ (data minimization) · log ต้องเก็บนานพอสำหรับสอบสวน · recovery ต้องทดสอบ restore จริง และต้องไม่ทำลายหลักฐานขณะกู้คืน</div></div>
+</article>
+<article class="card unit" id="l15-8" data-id="l15-8">
+ <header class="uh"><h3><span class="chip">8</span>ตัวอย่าง layering, หลักฐาน, scenario และ anti-pattern</h3>
+  <div class="meta"><span class="slide-ref">สไลด์ 348–361</span><button class="btn alt read" data-read="l15-8" aria-pressed="false">ทำเครื่องหมายว่าอ่านแล้ว</button></div></header>
+ <ul class="obj"><li>อธิบายตัวอย่างการวางชั้นของ privileged admin, network, workload, application และ data</li><li>ระบุคุณสมบัติหลักฐานที่ดี</li><li>วิเคราะห์ scenario และ anti-pattern ด้วยคำถามว่า ถ้าสมมติฐาน control หนึ่งล้ม ยังป้องกัน ตรวจจับ และกู้คืนได้หรือไม่</li></ul>
+ <div class="ub"><h3>ตัวอย่างการวางชั้น (สไลด์ 348–352)</h3>
+    <table><thead><tr><th>ตัวอย่าง</th><th>ชั้นที่ประกอบกัน</th><th>ถ้าชั้นหนึ่งล้ม</th></tr></thead><tbody>
+    <tr><td><b>Privileged administration</b></td><td>IdP ยืนยันผู้ดูแล · MFA และ device posture · PAM/JIT เปิดสิทธิ์เฉพาะงานที่อนุมัติ · scoped role · cloud API audit log</td><td>ถ้า MFA ถูกเลี่ยง JIT approval ยังจำกัดการเปิดสิทธิ์ · ถ้าเปิดสิทธิ์แล้ว permission boundary จำกัด action · ถ้าเกิดการกระทำที่ไม่ได้รับอนุญาต audit log และ alert ช่วยตอบสนอง · ถ้ายืนยันว่าบัญชีถูกเจาะ ก็เพิกถอน session และ key ได้</td></tr>
+    <tr><td><b>Network segmentation และ inspection</b></td><td>DDoS/CDN ดูดซับ volumetric attack · WAF บล็อกรูปแบบโจมตีเว็บ · API gateway ตรวจสอบ ยืนยันตัวตน throttle และ log · security group จำกัดการสื่อสารระหว่างบริการ · private data endpoint ตัดการเข้าถึงตรงจากอินเทอร์เน็ต</td><td>anti-pattern: พึ่ง WAF ตัวเดียวปกป้องทุกระบบภายใน ควรสมมติว่าบริการหนึ่งอาจถูกเจาะและออกแบบ east-west control จำกัดการเคลื่อนที่ รวมทั้ง inspect ทั้ง north-south และ egress</td></tr>
+    <tr><td><b>Workload hardening และ immutability</b></td><td>approved base image · สแกนช่องโหว่และ secret ก่อน deploy · signed artifact · admission policy ปฏิเสธการตั้งค่าไม่ปลอดภัย · runtime telemetry ตรวจ drift</td><td>immutable deployment แทนที่ instance ที่ถูกเจาะแทนการซ่อมด้วยมือ · rollback กลับ known-good version เมื่อ release พัง</td></tr>
+    <tr><td><b>Application security</b></td><td>Design → Build → Deploy → Run → Improve: threat modeling, secure coding, dependency/secret scanning, approval gate, signed artifact, WAF, API auth, rate limit, logging, anomaly detection</td><td>ความปลอดภัยต้องมาก่อนมีโค้ด authorization ของแอปบังคับกฎธุรกิจแม้ login สำเร็จแล้ว API gateway และ WAF ลดการเปิดเผยแต่ไม่แทน logic ที่ปลอดภัย</td></tr>
+    <tr><td><b>Data protection</b></td><td>รู้ความอ่อนไหวและเจ้าของ · จำกัดผู้อ่าน/แก้/export · ปกป้องข้อมูล at rest, in transit และ key · บันทึกการเข้าถึง export และการใช้ key · เก็บเท่าที่จำเป็น · delete/purge/crypto-erase</td><td>ต้องมี backup ที่ป้องกันการสูญหายถาวร</td></tr></tbody></table>
+    <h3>หลักฐาน (Evidence, สไลด์ 353)</h3>
+    <p>แหล่งหลักฐาน: บันทึกการอนุมัติ IAM/entitlement · cloud API audit log และประวัติ configuration · flow log, proxy log, WAF log · application log, trace, data-access event · บันทึก restore ของ backup และ incident ticket</p>
+    <p>หลักฐานที่ดีต้อง: ครอบคลุมทุก account/region/tenant/service · ป้องกันการแก้ไขแม้โดยผู้ดูแลที่ถูกเจาะ · เก็บนานพอสำหรับสอบสวนและ compliance · correlate ได้ด้วย identity, timestamp, source, action และ resource</p>
+    <h3>Guardrail และ resilience (สไลด์ 354–355)</h3>
+    <p>ตัวอย่าง guardrail: บล็อก public storage เว้นแต่อนุมัติข้อยกเว้น · บังคับ encryption และ logging · จำกัด region ที่ deploy ได้ · ห้ามสร้าง administrator role ที่ไม่จำกัด · บังคับ tag owner/environment/data classification · ปฏิเสธ image ที่ไม่ได้เซ็นหรือมีช่องโหว่ หลักการ: ทำให้เส้นทางที่ปลอดภัยง่ายกว่าเส้นทางที่ไม่ปลอดภัย</p>
+    <p>ระวังจุดล้มเหลวร่วมที่ซ่อนอยู่: identity provider, DNS, KMS, CI/CD, monitoring และ backup account อาจเป็น dependency ของการกู้คืนเอง และ secondary region ไม่มีประโยชน์ถ้าทั้งสอง region พึ่ง component ของ control plane เดียวกัน พร้อมทั้งต้องป้องกันและทดสอบ emergency access</p>
+    <h3>Scenario (สไลด์ 356–357)</h3>
+    <div class="grid g2"><div class="card"><h3>1. Credential นักพัฒนาถูกขโมย</h3><p>ชั้นที่ขัดขวางสายโซ่: MFA/conditional access · least privilege จำกัดเฉพาะ resource พัฒนา · permission boundary ป้องกัน role escalation · network control ไม่ให้เข้า database ตรง · data-access log ตรวจ read/export ผิดปกติ · JIT ไม่ให้มีสิทธิ์ admin production ถาวร<br><b>ตอบสนอง:</b> revoke session และ access key · ทบทวน API action ทั้งหมดของ identity นั้น · หมุน secret/key · คืน configuration จาก baseline · ปรับ detection และกระบวนการทบทวนสิทธิ์</p></div>
+    <div class="card"><h3>2. Public application ถูกโจมตี</h3><p>Internet → DDoS edge → WAF/API gateway → application authorization → database ผู้โจมตีท่วมแอปและพยายาม enumerate API บางคำขอผ่าน WAF เพราะ syntax ถูกต้อง API ต้องบังคับ object-level authorization และ database ต้องจำกัดเฉพาะ identity ของแอปที่อนุมัติ<br><b>บทเรียน:</b> perimeter control ลดปริมาณการโจมตี แต่ application และ data control ต้องยังบังคับการอนุญาต</p></div></div>
+    <h3>Design checklist และ anti-pattern (สไลด์ 358–359)</h3>
+    <p>checklist 8 ข้อตามชั้น: สิทธิ์ของคนและ workload จำกัด ชั่วคราว และทบทวนหรือไม่ · เส้นทาง public/private/management/data แยกและเฝ้าดูหรือไม่ · image ถูก harden, patch, scan, sign และแทนที่สม่ำเสมอหรือไม่ · มี authentication, authorization, validation, throttling และ secure SDLC หรือไม่ · มี classification, encryption, key, access, DLP, retention, deletion หรือไม่ · log รวมศูนย์ ป้องกัน เก็บ และ correlate หรือไม่ · มี policy, owner, exception, evidence หรือไม่ · backup, rollback, failover และ emergency access ถูกทดสอบหรือไม่</p>
+    <table><thead><tr><th>Anti-pattern</th><th>ความหมาย</th></tr></thead><tbody>
+    <tr><td>Single perimeter</td><td>เชื่อว่า firewall หรือ private network ทำให้กิจกรรมภายในน่าเชื่อถือทั้งหมด</td></tr>
+    <tr><td>Encryption only</td><td>เข้ารหัสข้อมูลแต่ให้ identity ที่สิทธิ์เกินสามารถถอดรหัสได้ทั้งหมด</td></tr>
+    <tr><td>Logging gap</td><td>มี control แข็งแรงแต่เก็บหลักฐานที่ใช้งานได้ไม่ได้</td></tr>
+    <tr><td>Manual recovery</td><td>พึ่งการแก้ปัญหาแบบด้นสดแทน runbook และ backup ที่ทดสอบแล้ว</td></tr>
+    <tr><td>Unowned controls</td><td>ไม่มีเจ้าของรับผิดชอบข้อยกเว้น alert baseline หรือหลักฐาน</td></tr>
+    <tr><td>Same dependency</td><td>หลาย control ล้มพร้อมกันเพราะพึ่ง identity หรือ service ตัวเดียว</td></tr></tbody></table>
+    <p><b>คำถามทดสอบ anti-pattern:</b> สถาปัตยกรรมนี้ยังป้องกัน ตรวจจับ และกู้คืนได้หรือไม่ ถ้าสมมติฐานของ control หนึ่งล้มเหลว (สไลด์ 359)</p>
+    <p><b>Key takeaways (สไลด์ 361):</b> control ต้องมีวัตถุประสงค์ต่างกัน — preventive, detective และ corrective ต้องเสริมกัน · แต่ละชั้นสถาปัตยกรรมต้องมี control · หลักฐานเป็นส่วนหนึ่งของการป้องกัน เพราะ log, record และประวัติ configuration พิสูจน์สิ่งที่เกิดและรองรับการตอบสนอง</p>
+    <div class="callout"><b class="t">ห้องเรียน</b>ช่วงท้ายคาบอาจารย์เล่าอย่างรวดเร็วและให้อ่านหัวข้อที่เหลือเพิ่มเอง ดังนั้นสไลด์ 348–361 ในหน่วยนี้อ้างอิงตัวสไลด์เป็นหลัก ส่วนที่อาจารย์เน้นด้วยตัวอย่างคือ ต้องเก็บ log ให้นานพอ ทดสอบ restore จริง และเลเยอร์ต่าง ๆ ต้องทำงานร่วมกัน ไม่ใช่เลือกอย่างใดอย่างหนึ่ง</div>
+    <p class="muted">หัวข้อ Knowledge Check (สไลด์ 360) ใช้ฝึกด้วยคำถามท้ายหน่วย: ทำไม MFA อย่างเดียวไม่พอสำหรับผู้ดูแลที่มีสิทธิ์สูง · preventive/detective/corrective ต่างกันอย่างไร · public API ที่อ่านข้อมูลอ่อนไหวควรมีชั้นใด · ทำไม encryption ทดแทน least privilege ไม่ได้ · ต้องมีหลักฐานอะไรสืบสวน workload ที่ถูกเจาะ · การกู้คืนรักษาหลักฐานไว้อย่างไร</p></div>
+</article>
+ <div class="pager"></div>
+</section>
+<section class="page" id="p-exam" hidden>
+ <h1>แนวข้อสอบและวิธีตอบ</h1>
+ <p class="muted">วิเคราะห์จากตัวอย่างข้อสอบ 2 ข้อ (ข้อละ 10 คะแนน) ของอาจารย์ปราโมทย์</p>
+ <h2>โครงสร้างข้อสอบ</h2>
+ <div class="card scroll"><table><thead><tr><th>ส่วน</th><th>ลักษณะ</th><th>ตัวอย่างจากโจทย์</th></tr></thead><tbody><tr><td><b>หัวข้อกำกับ</b></td><td>ระบุ CLO, คะแนน (10), ความยาก (Moderate–Hard / Hard) และ Topics 5 หัวข้อ</td><td>Secure Research Computing, Elastic Batch Processing, Data-Lake Security, Workload Identity, Cost Governance</td></tr><tr><td><b>ย่อหน้า 1: บริบท</b></td><td>องค์กรจริง ลักษณะภาระงาน และสถาปัตยกรรมเริ่มต้น</td><td>ศูนย์วิจัยวิเคราะห์ข้อมูลจีโนม งานมาเป็นช่วง ๆ / ธนาคารใช้ Infrastructure as Code</td></tr><tr><td><b>ย่อหน้า 2: สภาพที่บกพร่อง</b></td><td>รวมจุดอ่อนหลายอย่างต่อกันเป็นห่วงโซ่ และบอกผลที่ตามมา (blast radius)</td><td>ใช้ IAM role เดียวกันทุกทีม, เครื่องคำนวณค้าง, ดาวน์โหลดลงเครื่องส่วนตัว / แก้ firewall ด้วยมือ, ปิด security check, deploy ตรงเข้า production</td></tr><tr><td><b>ย่อหน้า 3: ข้อกำหนดที่ขัดกัน</b></td><td>ความต้องการทางธุรกิจที่ชนกับความปลอดภัย</td><td>เสร็จใน 4 ชั่วโมงแต่ไม่อยากถือครองเครื่องเร่งความเร็วถาวร / กู้เร็วในภาวะฉุกเฉินแต่ห้ามเลี่ยงการควบคุม</td></tr><tr><td><b>คำสั่ง</b></td><td>"Design ..." ตามด้วย "Explain how ..." และรายการ control ยาว 15–17 คำ ตามลำดับการไหลของระบบ</td><td>job submission, queues, temporary compute, auto-scaling, workload identity, ... automatic termination</td></tr><tr><td><b>ประโยคปิด</b></td><td>"Evaluate / Explain the trade-offs among ..." 4–5 มิติ</td><td>job completion time, cost, research flexibility, security, operational complexity</td></tr></tbody></table></div>
+ <h2>ข้อสังเกต</h2>
+ <div class="card"><ol><li>เป็นข้อสอบออกแบบและประเมิน (Design and Evaluate) ไม่ใช่ท่องจำ</li><li>ใช้ศัพท์กลางที่ไม่ผูกกับผู้ให้บริการ เช่น Object Storage, Virtual Compute Instances, Stateful Cloud Firewall ให้ตอบเป็นหลักการ ไม่ใช่ชื่อบริการ</li><li>ทุกจุดอ่อนในย่อหน้า 2 ควรมี control รองรับในคำตอบ</li><li>รายการ control ท้ายโจทย์ทำหน้าที่เป็นเกณฑ์ให้คะแนนในตัว ตอบเรียงตามลำดับจะไม่ตกหล่น</li><li>เน้น blast radius: ถ้าบัญชีหรือ pipeline ถูกเจาะ ความเสียหายจำกัดแค่ไหน</li><li>การควบคุมต้องครบวงจร: ป้องกัน ตรวจจับ แก้ไข/กู้คืน (Preventive / Detective / Corrective)</li><li>ต้องมีเรื่องหลักฐานสำหรับผู้ตรวจสอบ (auditable access, evidence)</li><li>ข้อแลกเปลี่ยนต้องเลือกจุดสมดุลและให้เหตุผล ไม่ใช่เสนอ control สูงสุดทุกอย่าง</li><li>ผสมเนื้อหาข้ามคาบ เช่น Reference Architecture + Least Privilege + Immutable Infrastructure + Threats</li></ol></div>
+ <h2>แนวทางตอบ 5 ขั้น</h2>
+ <div class="card"><ol class="steps"><li><div><b>วินิจฉัยก่อน</b><br><span class="muted">ชี้จุดบกพร่องในโจทย์ทีละข้อ พร้อมผลที่ตามมา (1–2 บรรทัด)</span></div></li><li><div><b>ออกแบบตามลำดับการไหลของระบบ</b><br><span class="muted">ไล่ตามรายการท้ายโจทย์ทุกคำ อธิบายว่าทำอย่างไรและกันภัยข้อใด</span></div></li><li><div><b>ครอบคลุมสามแบบ</b><br><span class="muted">ป้องกัน ตรวจจับ และแก้ไข/กู้คืน</span></div></li><li><div><b>ระบุหลักฐาน</b><br><span class="muted">log หรือบันทึกอะไรที่ผู้ตรวจสอบใช้ได้</span></div></li><li><div><b>ปิดด้วยตาราง trade-off</b><br><span class="muted">แต่ละมิติเลือกแบบไหน เสียอะไร ลดผลกระทบอย่างไร และสรุปจุดสมดุล</span></div></li></ol></div>
+ <h2>คำศัพท์ควบคุมที่ต้องพร้อมใช้</h2>
+ <div class="grid g2"><div class="card"><h3>L9: Reference Architecture</h3><p><span class="chip">Management/Control/Data plane</span> <span class="chip">Trust boundary</span> <span class="chip">Data flow</span> <span class="chip">Telemetry &amp; evidence</span> <span class="chip">Policy-as-code</span> <span class="chip">Drift detection</span> <span class="chip">API เป็นทั้งเครื่องมือและพื้นผิวโจมตี</span></p></div><div class="card"><h3>L10: Shared Cloud Considerations</h3><p><span class="chip">Availability / Resilience</span> <span class="chip">Degraded mode</span> <span class="chip">SLA</span> <span class="chip">Data residency</span> <span class="chip">Subcontractor / Outsourcing</span> <span class="chip">Lock-in &amp; Exit plan</span> <span class="chip">Decision checklist</span></p></div><div class="card"><h3>L12: Shared Responsibility</h3><p><span class="chip">Of / In the cloud</span> <span class="chip">IaaS / PaaS / SaaS</span> <span class="chip">Shared control</span> <span class="chip">RACI</span> <span class="chip">Evidence</span> <span class="chip">Managed Kubernetes / serverless</span></p></div><div class="card"><h3>L13: Common Cloud Threats</h3><p><span class="chip">Misconfiguration</span> <span class="chip">Credential leak</span> <span class="chip">Excessive privilege</span> <span class="chip">Denial of wallet</span> <span class="chip">Log retention</span> <span class="chip">Threat chain</span> <span class="chip">Preventive / Detective / Response</span></p></div><div class="card"><h3>L14: Foundational Security Controls</h3><p><span class="chip">Data sanitization</span> <span class="chip">VM vs container isolation</span> <span class="chip">Patch / vulnerability management</span> <span class="chip">Immutable infrastructure</span> <span class="chip">Image provenance</span> <span class="chip">Crypto &amp; key management</span> <span class="chip">IAM / network / traffic inspection</span></p></div><div class="card"><h3>L15: Least Privilege และ Defense in Depth</h3><p><span class="chip">Access decision</span> <span class="chip">RBAC / ABAC</span> <span class="chip">JIT / PAM</span> <span class="chip">Separation of duties</span> <span class="chip">Break-glass</span> <span class="chip">Guardrail / permission boundary</span> <span class="chip">Defense in Depth</span> <span class="chip">Blast radius</span></p></div></div>
+ <h2>หัวข้อที่น่าจะเอามาออกสอบ (ข้อสอบจำลอง)</h2>
+ <div class="card scroll"><table><thead><tr><th>ข้อ</th><th>สถานการณ์</th><th>หัวข้อ</th><th>คาบ</th></tr></thead><tbody><tr><td>1</td><td>SaaS โทรเวชกรรมของโรงพยาบาล</td><td>Shared Responsibility, SLA, data residency, exit plan</td><td>L10, L12</td></tr><tr><td>2</td><td>access key รั่ว ร้านค้าออนไลน์</td><td>ห่วงโซ่ภัย, excessive privilege, logging, incident response</td><td>L13</td></tr><tr><td>3</td><td>หน่วยงานรัฐย้ายระบบขึ้นคลาวด์</td><td>sanitization, isolation, patching, immutable infrastructure</td><td>L14</td></tr><tr><td>4</td><td>Fintech ระบบชำระเงิน</td><td>least privilege, SoD, JIT, break-glass, Defense in Depth</td><td>L15</td></tr><tr><td>5</td><td>ระบบสอบออนไลน์ระดับชาติ</td><td>plane, trust boundary, resilience, telemetry</td><td>L9, L10</td></tr></tbody></table></div>
+ <p class="note">หัวข้อด้านบนเป็นการคาดเดาจากเนื้อหาที่สอน ไม่ใช่ข้อมูลจากอาจารย์</p>
+</section>
+<footer class="f">อ้างอิง: สไลด์ 01 Cloud Security Foundations and Shared Responsibility ของอาจารย์ปราโมทย์ และวิดีโอบันทึกคาบ L9–L15 ข้อมูลที่ถอดจากเสียงอาจคลาดเคลื่อน เช่น วันกำหนดส่งงานและคะแนน ควรยืนยันกับอาจารย์</footer>
+</main>
+<script>
+const PAGES=["l9","l10","l11","l12","l13","l14","l15"];
+const ORDER=["home",...PAGES,"exam"];
+const NAMES={"l9":"L9","l10":"L10","l11":"L11","l12":"L12","l13":"L13","l14":"L14","l15":"L15"};
+NAMES.home="หน้าแรก";NAMES.exam="แนวข้อสอบ";
+let store={};
+try{store=JSON.parse(localStorage.getItem("crm7002read")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("crm7002read",JSON.stringify(store))}catch(e){}}
+function show(id){
+  if(!ORDER.includes(id))id="home";
+  document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!=="p-"+id);
+  document.querySelectorAll(".topbar nav a").forEach(a=>{if(a.dataset.p===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+  const i=ORDER.indexOf(id);const pg=document.querySelector("#p-"+id+" .pager");
+  if(pg){const prev=ORDER[i-1],next=ORDER[i+1];
+    pg.innerHTML=(prev?'<a class="btn alt" href="#'+prev+'">← '+NAMES[prev]+'</a>':'<span></span>')+(next?'<a class="btn" href="#'+next+'">'+NAMES[next]+' →</a>':'');}
+}
+function route(){const h=location.hash.replace("#","");const el=h&&document.getElementById(h);
+  if(el&&el.classList.contains("unit")){const L=h.split("-")[0];show(L);el.scrollIntoView();}else show(h||"home");}
+window.addEventListener("hashchange",route);
+function prog(){PAGES.forEach(L=>{const us=[...document.querySelectorAll("#p-"+L+" .unit")];const n=us.filter(u=>store[u.dataset.id]).length;
+  const t=document.querySelector('[data-prog="'+L+'"]');if(t)t.textContent="อ่านแล้ว "+n+"/"+us.length+" หัวข้อ";});}
+document.querySelectorAll(".read").forEach(b=>{const id=b.dataset.read;
+  const set=()=>{b.setAttribute("aria-pressed",!!store[id]);b.textContent=store[id]?"อ่านแล้ว ✓":"ทำเครื่องหมายว่าอ่านแล้ว"};set();
+  b.addEventListener("click",()=>{store[id]=!store[id];save();set();prog();});});
+prog();
+(function(){const t=new Date("2026-12-13T00:00:00+07:00").getTime();const now=Date.now();let d=Math.ceil((t-now)/864e5);
+  const e=document.getElementById("days"),x=document.getElementById("daysTxt");
+  if(d>0){e.textContent=d;x.textContent="วันก่อนสอบ"}else if(d===0||now-t<864e5){e.textContent="วันนี้";x.textContent=""}else{e.textContent="–";x.textContent="สอบเสร็จแล้ว"}})();
+const idx=[];document.querySelectorAll(".unit").forEach(u=>idx.push({id:u.dataset.id,t:u.querySelector("h3").textContent,x:u.textContent.toLowerCase()}));
+document.getElementById("q").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();const r=document.getElementById("res");
+  if(v.length<2){r.innerHTML="";return}
+  const hits=idx.filter(i=>i.x.includes(v)).slice(0,12);
+  r.innerHTML=hits.length?'<div class="card"><b>พบใน '+hits.length+' หัวข้อ</b><ul>'+hits.map(h=>'<li><a href="#'+h.id+'">'+h.id.toUpperCase().replace("-"," · ")+' '+h.t.replace(/^\d+/,"")+'</a></li>').join("")+'</ul></div>':'<p class="muted">ไม่พบ</p>';});
+route();
+</script></body></html>
