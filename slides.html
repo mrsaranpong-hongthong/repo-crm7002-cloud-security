@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRM 7002 สไลด์สรุป Lecture 9–15</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b3b3a;--ink:#f2f7f6;--acc:#7fe0d4;--card:#ffffff14}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:400 clamp(16px,2.1vw,26px)/1.6 "Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.deck{height:100vh;position:relative}
+.s{position:absolute;inset:0;padding:6vh 7vw 12vh;display:none;flex-direction:column;justify-content:center;overflow:auto}
+.s.on{display:flex}
+h1{font-size:clamp(26px,4.4vw,56px);line-height:1.25;margin:0 0 .5em;color:var(--acc)}
+.sub{font-size:1.1em;max-width:34em}
+ul{padding-left:1.1em;max-width:38em}li{margin:.5em 0}
+.cover h1{font-size:clamp(32px,6vw,76px)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#00000040}
+.bar button{background:var(--acc);color:#04302d;border:0;border-radius:8px;padding:8px 16px;font:600 16px inherit;cursor:pointer}
+.bar span{flex:1;text-align:center;font-size:14px}
+.bar a{color:var(--acc);font-size:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body><div class="deck" id="d">
+<section class="s cover"><h1>CRM 7002 สรุป Lecture 9–15</h1><p class="sub">Cloud and Cloud-Native Security · เตรียมสอบปลายภาค เช้าวันอาทิตย์ที่ 13 ธันวาคม 2569</p></section>
+<section class="s"><h1>เส้นเรื่องของทั้ง 7 คาบ</h1><ul><li>L9–10 กรอบคิด: reference architecture และเกณฑ์ตัดสินใจใช้คลาวด์</li><li>L11–12 ความรับผิดชอบ: AWS ทบทวน และ shared responsibility</li><li>L13 ภัยคุกคาม: misconfiguration, credential, สิทธิ์เกิน, log ไม่พอ</li><li>L14–15 มาตรการ: control พื้นฐาน, least privilege, defense in depth</li></ul></section>
+<section class="s"><h1>L9 Reference Architecture</h1><ul><li>ชั้น: Physical → Abstraction → Orchestration → Service → Interfaces/APIs</li><li>3 plane: Management, Control, Data</li><li>Management plane มูลค่าสูงสุดต่อผู้โจมตี: MFA, สิทธิ์น้อย, approval, API audit log</li><li>ทุกจุดข้าม trust boundary ต้องมี control; east-west ไม่ไว้ใจโดยปริยาย</li></ul></section>
+<section class="s"><h1>L9 หลักฐานและการป้องกันก่อน deploy</h1><ul><li>Telemetry: management, control, data plane log → central evidence store</li><li>Log ต้อง immutable (WORM)</li><li>IaC scanning + policy-as-code กัน public storage ก่อน deploy</li><li>Drift detection จับการแก้ด้วยมือ</li></ul></section>
+<section class="s"><h1>L10 Shared Cloud Considerations</h1><ul><li>คำถามคือ ผู้ให้บริการตอบความต้องการเราไหม และเรารู้ได้อย่างไร</li><li>Availability: multi-AZ ขั้นต่ำ, multi-region + CDN, degraded mode, ทดสอบ failover</li><li>SLA: รู้ว่าวัดอะไร เครดิตชดเชยไม่เท่าความเสียหายธุรกิจ</li><li>Privacy: data residency, purpose limitation, retention/deletion</li></ul></section>
+<section class="s"><h1>L10 Lock-in และ Decision checklist</h1><ul><li>Interoperability, portability, reversibility</li><li>Lock-in ไม่ได้ไม่ดีเสมอ ต้องชั่งได้เสียและมี exit plan</li><li>Subcontractor ต้องรู้และผูกสัญญา</li><li>Checklist: ความอ่อนไหวข้อมูล → กฎหมาย → availability → ผู้รับผิดชอบ → หลักฐาน → exit plan</li></ul></section>
+<section class="s"><h1>L11 ทบทวนบริการ AWS (CLF-C02)</h1><ul><li>Storage: S3 object, EBS block, EFS NFS, FSx for Windows SMB</li><li>Messaging: SQS queue, SNS pub/sub, EventBridge event bus</li><li>Network: Internet gateway, VPC endpoint/PrivateLink</li><li>Security: GuardDuty ตรวจภัย, Security Hub รวม finding</li><li>AWS CAF 6 perspective: Business, People, Governance, Platform, Security, Operations</li></ul></section>
+<section class="s"><h1>L12 Shared Responsibility</h1><ul><li>Security of the cloud = ผู้ให้บริการ; in the cloud = ลูกค้า</li><li>IaaS: OS ขึ้นไป · PaaS: โค้ด แอป ข้อมูล · SaaS: ผู้ใช้ สิทธิ์ การแชร์ config tenant</li><li>Shared control: configuration, encryption, logging, backup, compliance</li><li>รายงาน compliance ของผู้ให้บริการไม่ทำให้ลูกค้า compliant อัตโนมัติ</li><li>ใช้ RACI และระบุแหล่งหลักฐาน</li></ul></section>
+<section class="s"><h1>L13 Common Cloud Threats</h1><ul><li>Misconfiguration เป็นภัยอันดับหนึ่ง: bucket/SG เปิด 0.0.0.0/0</li><li>ภัย 11 ข้อ: misconfig, insecure API, credential รั่ว, สิทธิ์เกิน, account hijack, data exposure, insider, weak isolation, DoS/denial of wallet, supply chain, logging ไม่พอ</li><li>Key รั่ว: ปิด key → ตรวจสิทธิ์ → ดู log API → หาต้นทาง → rotate</li></ul></section>
+<section class="s"><h1>L13 ภัย → Plane → Control</h1><ul><li>Management: account hijack, IAM abuse → MFA, least privilege, approval</li><li>Control: misconfig, drift → policy-as-code, drift detection</li><li>Data: data exposure, API abuse → authorization รายวัตถุ, encryption, rate limit, DLP</li><li>Threat chain: ตัดหลายจุด ไม่พึ่งจุดเดียว</li></ul></section>
+<section class="s"><h1>L14 Foundational Controls (1)</h1><ul><li>Crypto &amp; key management: at rest/in transit, key policy, rotation, แยกหน้าที่ผู้ดูแล key</li><li>IAM, network segmentation, stateful firewall, traffic inspection, geofencing</li><li>Data sanitization: หาสำเนา (log, backup, snapshot) → ลบ/ทำลาย → ขอหลักฐาน</li></ul></section>
+<section class="s"><h1>L14 Foundational Controls (2)</h1><ul><li>Isolation: VM ใช้ hypervisor, container ใช้ kernel ร่วม → image scan, network policy, admission control</li><li>Patching: inventory → scan → จัดลำดับ → patch → verify</li><li>Immutable infrastructure: แก้ที่ IaC/image แล้ว redeploy ลด drift ไม่มี snowflake server</li></ul></section>
+<section class="s"><h1>L15 Least Privilege</h1><ul><li>ตัดสินจาก subject + action + resource + context</li><li>RBAC / ABAC, workload identity, ไม่ใช้ key ถาวร</li><li>JIT, PAM, Separation of duties, Break-glass</li><li>Guardrail / permission boundary กั้นเพดานสิทธิ์</li><li>Entitlement lifecycle: ทบทวนเป็นรอบ ถอนสิทธิ์ที่ไม่ใช้</li></ul></section>
+<section class="s"><h1>L15 Defense in Depth 8 ชั้น</h1><ul><li>สมมติว่า control ชั้นใดชั้นหนึ่งพลาดได้ จึงซ้อนหลายชั้น</li><li>Identity → Network → Workload → Application → Data → Monitoring → Governance → Recovery</li><li>ใช้ Preventive + Detective + Corrective ร่วมกัน</li><li>Anti-pattern: พึ่งชั้นเดียว, log อยู่ที่เดียวกับระบบที่ถูกเจาะ, backup ไม่เคยทดสอบ restore</li></ul></section>
+<section class="s"><h1>รูปแบบข้อสอบ อาจารย์ปราโมทย์</h1><ul><li>Design and Evaluate ข้อละ 10 คะแนน</li><li>โจทย์ 3 ย่อหน้า: บริบท, สภาพที่บกพร่อง, ข้อกำหนดที่ขัดกัน</li><li>ท้ายโจทย์มีรายการ control ยาว 15–17 คำ ใช้เป็นเกณฑ์ตอบ</li><li>ปิดด้วย trade-off 4–5 มิติ ศัพท์ vendor-neutral</li></ul></section>
+<section class="s"><h1>สูตรตอบ 5 ขั้น</h1><ul><li>1 วินิจฉัยจุดบกพร่อง + blast radius</li><li>2 ออกแบบตามลำดับ control ในโจทย์</li><li>3 ครอบคลุม Preventive / Detective / Corrective</li><li>4 ระบุหลักฐานสำหรับผู้ตรวจสอบ</li><li>5 ตาราง trade-off: เลือก เสีย ลดผลกระทบ จุดสมดุล</li></ul></section>
+<section class="s cover"><h1>ขอให้โชคดีในการสอบ</h1><p class="sub">CRM 7002 · เช้าวันอาทิตย์ที่ 13 ธันวาคม 2569 · จัดทำโดยนักศึกษาเพื่อทบทวนร่วมกัน ควรตรวจกับสไลด์ต้นฉบับอีกครั้ง</p></section>
+</div>
+<div class="bar"><button id="p">← ก่อนหน้า</button><span id="n"></span><a href="https://mrsaranpong-hongthong.github.io/repo-crm7002-cloud-security/summary.html">หน้าสรุปแบบอ่าน</a><button id="x">ถัดไป →</button></div>
+<script>
+const s=[...document.querySelectorAll(".s")];let i=0;
+function go(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((e,j)=>e.classList.toggle("on",j===i));document.getElementById("n").textContent=(i+1)+" / "+s.length;try{history.replaceState(null,"","#"+(i+1))}catch(e){}}
+document.getElementById("p").onclick=()=>go(i-1);document.getElementById("x").onclick=()=>go(i+1);
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key))go(i+1);if(["ArrowLeft","PageUp"].includes(e.key))go(i-1)});
+let t0=null;addEventListener("touchstart",e=>t0=e.touches[0].clientX);addEventListener("touchend",e=>{if(t0===null)return;const d=e.changedTouches[0].clientX-t0;if(Math.abs(d)>50)go(i+(d<0?1:-1));t0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
