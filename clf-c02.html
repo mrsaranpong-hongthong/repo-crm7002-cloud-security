@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AWS CLF-C02 สรุปละเอียด 99 หน้า</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#06201f;color:#eaf6f4;font:600 15px "Noto Sans Thai",system-ui,sans-serif;overflow:hidden}
+.top{position:fixed;top:0;left:0;right:0;height:52px;display:flex;gap:8px;align-items:center;padding:0 12px;background:#0b3b3a;z-index:3}
+.top a,.top button,.bot button{background:#7fe0d4;color:#04302d;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.top .t{flex:1;text-align:center;font-weight:400;font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage{position:fixed;top:52px;bottom:56px;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:6px}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 4px 24px #0008;background:#0b3b3a}
+.bot{position:fixed;bottom:0;left:0;right:0;height:56px;display:flex;gap:8px;align-items:center;justify-content:center;background:#0b3b3a;z-index:3}
+.bot input{width:64px;padding:7px;border-radius:8px;border:0;text-align:center;font:inherit}
+.prog{position:fixed;top:52px;left:0;height:3px;background:#7fe0d4;width:0;z-index:4}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body>
+<div class="top"><a href="index.html" title="กลับหน้าหลักของเว็บไซต์">← หน้าหลักเว็บ</a><button id="first">⏮ หน้าแรก</button><span class="t">AWS Cloud Practitioner CLF-C02 · 99 หน้า</span><a href="AWS_CLF-C02_99slides_compact.pptx" download>⬇ PowerPoint</a></div>
+<div class="prog" id="g"></div>
+<div class="stage"><img id="im" alt="สไลด์"></div>
+<div class="bot"><button id="p">← ก่อนหน้า</button><span id="n"></span><input id="j" type="number" min="1" max="99" aria-label="ไปหน้า"><button id="go">ไป</button><button id="x">ถัดไป →</button></div>
+<script>
+const N=99,im=document.getElementById("im");let i=0;
+const src=k=>"img/clf_"+String(k+1).padStart(3,"0")+".webp";
+function go(k){i=Math.max(0,Math.min(N-1,k));im.src=src(i);im.alt="สไลด์ "+(i+1);document.getElementById("n").textContent=(i+1)+" / "+N;document.getElementById("g").style.width=((i+1)/N*100)+"%";if(i<N-1)(new Image).src=src(i+1);try{history.replaceState(null,"","#"+(i+1))}catch(e){}}
+first.onclick=()=>go(0);p.onclick=()=>go(i-1);x.onclick=()=>go(i+1);go_=0;document.getElementById("go").onclick=()=>go((parseInt(j.value)||1)-1);
+j.addEventListener("keydown",e=>{if(e.key==="Enter")go((parseInt(j.value)||1)-1);e.stopPropagation()});
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key))go(i+1);if(["ArrowLeft","PageUp"].includes(e.key))go(i-1);if(e.key==="Home")go(0);if(e.key==="End")go(N-1)});
+let t0=null;addEventListener("touchstart",e=>t0=e.touches[0].clientX);addEventListener("touchend",e=>{if(t0===null)return;const d=e.changedTouches[0].clientX-t0;if(Math.abs(d)>50)go(i+(d<0?1:-1));t0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
