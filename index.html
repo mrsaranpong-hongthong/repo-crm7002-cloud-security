@@ -8,10 +8,10 @@ body{margin:0;font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;color:
 .nav{position:sticky;top:0;z-index:10;background:#0b1f3add;backdrop-filter:blur(8px);display:flex;align-items:center;gap:16px;padding:10px 22px;color:#fff}
 .nav b{flex:1;font-size:17px}.nav a{color:#cfe8ff;text-decoration:none;font-weight:600;font-size:15px}
 .menu-btn{background:linear-gradient(135deg,var(--b),var(--i));color:#fff!important;padding:8px 18px;border-radius:999px}
-.hero{position:relative;min-height:52vh;background:#0b1f3a url(banner.jpg) center/cover;display:flex;align-items:flex-end}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f4f8fdf7,#eef4fbf2 60%,#eef4fb)}
-.hero div{position:relative;z-index:1;padding:28px 22px;color:#0b1f3a;max-width:1100px;margin:auto;width:100%}
-.hero h1{margin:0;font-size:clamp(26px,5vw,46px);color:#0b1f3a;font-weight:800}.hero p{margin:.4em 0 1.1em;font-size:clamp(15px,2vw,19px);color:#1e3a5f;font-weight:500}
+.hero{position:relative;min-height:92vh;background:#eef4fb url(banner.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,#eef4fb00,#eef4fb)}
+.hero div{position:relative;z-index:1;padding:0 22px 40px;max-width:1100px;margin:auto;width:100%}.hero .pn{display:inline-block;max-width:640px;background:#ffffffc7;backdrop-filter:blur(6px);border-radius:20px;padding:20px 24px;box-shadow:0 8px 30px #0b1f3a1f;color:#0b1f3a}
+.hero h1{margin:0;font-size:clamp(22px,3.6vw,34px);color:#0b1f3a;font-weight:800}.hero p{margin:.4em 0 1.1em;font-size:clamp(15px,2vw,19px);color:#1e3a5f;font-weight:500}
 .cta{display:inline-block;background:linear-gradient(135deg,var(--b),var(--i));color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:999px;box-shadow:0 8px 24px #0ea5e955}
 main{scroll-margin-top:70px;max-width:1100px;margin:0 auto;padding:36px 18px 60px}
 h2{font-size:26px;margin:.2em 0 .1em}.sub{color:var(--m);margin:0 0 22px}
@@ -24,7 +24,7 @@ h2{font-size:26px;margin:.2em 0 .1em}.sub{color:var(--m);margin:0 0 22px}
 footer{text-align:center;color:var(--m);font-size:13.5px;padding:24px 16px 40px}
 </style></head><body>
 <div class="nav"><b>☁️ CRM 7002 · เตรียมสอบ</b><a href="#menu" class="menu-btn">☰ MENU</a></div>
-<header class="hero"><div><h1>CRM 7002 — Cloud &amp; Cloud-Native Security</h1><p>เตรียมสอบ CRM 7002 · ความมั่นคงปลอดภัยของคลาวด์และระบบคลาวด์เนทีฟ<br>เลือกรูปแบบการเรียนที่เหมาะกับคุณจากเมนูด้านล่าง</p><a class="cta" href="#menu">☰ เลือกการเรียน (MENU)</a></div></header>
+<header class="hero"><div><div class="pn"><h1>CRM 7002 — Cloud &amp; Cloud-Native Security</h1><p>เตรียมสอบ CRM 7002 · ความมั่นคงปลอดภัยของคลาวด์และระบบคลาวด์เนทีฟ<br>เลือกรูปแบบการเรียนที่เหมาะกับคุณจากเมนูด้านล่าง</p><a class="cta" href="#menu">☰ เลือกการเรียน (MENU)</a></div></div></header>
 <main id="menu" style="scroll-margin-top:60px">
 <h2>☰ MENU — เลือกรูปแบบการเรียน</h2><p class="sub">อ่านสรุป · ดูวิดีโอ · ฝึกทำโจทย์ · ทำข้อสอบจำลอง</p>
 
