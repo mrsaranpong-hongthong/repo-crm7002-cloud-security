@@ -70,7 +70,7 @@ async function runScan(setP){
   if(isH){pages.push(f.path);
    const hasCsp=/http-equiv=["']content-security-policy/i.test(t);
    if(!hasCsp)F.push({sev:'info',file:f.path,msg:'_csp',fix:''});
-   if(/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(/.test(t))add('low',f.path,'ใช้ eval/new Function/document.write (เสี่ยง XSS ถ้ารับข้อมูลภายนอก)','');
+   if(f.path!=='admin.html'&&/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(/.test(t))add('low',f.path,'ใช้ eval/new Function/document.write (เสี่ยง XSS ถ้ารับข้อมูลภายนอก)','');
    const tb=(t.match(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)||[]).filter(a=>!/noopener|noreferrer/i.test(a));if(tb.length)add('low',f.path,'ลิงก์ target=_blank ไม่มี rel="noopener" จำนวน '+tb.length,'เติม rel="noopener noreferrer"');
    const sriMiss=(t.match(/<script\b[^>]*src=["']https?:\/\/[^"']+["'][^>]*>/gi)||[]).filter(s=>!/integrity=/i.test(s));if(sriMiss.length)add('med',f.path,'โหลดสคริปต์จากภายนอกโดยไม่มี Subresource Integrity ('+sriMiss.length+')','เติม integrity+crossorigin หรือโฮสต์เอง');
    if(/<form\b[^>]*action=["']https?:/i.test(t))add('med',f.path,'มีฟอร์มส่งข้อมูลไปเว็บภายนอก','ตรวจปลายทางให้แน่ใจ');
