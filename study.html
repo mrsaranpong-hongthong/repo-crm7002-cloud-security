@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ชุดการเรียนรู้ CRM 7002 · เตรียมสอบ Final</title>
+<style>:root{--b:#0ea5e9;--i:#6366f1;--t:#0f172a}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;background:linear-gradient(160deg,#eaf6ff,#f6f0ff);color:var(--t)}
+header{padding:14px 20px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header a{color:var(--i);text-decoration:none;font-weight:600}h1{margin:0;font-size:20px;flex:1}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 24px #6366f11a;margin-bottom:20px}video{width:100%;border-radius:12px;background:#000}
+.it{padding:11px 14px;border-radius:12px;border:2px solid #e2e8f0;cursor:pointer;background:#fff;margin-bottom:9px}.it.on{border-color:var(--i);background:#eef2ff}.it b{display:block}.it small{color:#475569}
+h2{margin:0 0 10px;font-size:18px}.note{font-size:14px;color:#475569;margin-top:8px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.dl a{display:block;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;color:var(--t);text-decoration:none}.dl a:hover{border-color:var(--i)}.dl b{display:block}.dl small{color:#475569}</style></head><body>
+<header><a href="index.html">← หน้าแรก</a><h1>🎓 ชุดการเรียนรู้ CRM 7002 · เตรียมสอบ Final (13 ธ.ค. 2026)</h1></header>
+<main>
+<div class="grid"><div class="card"><h2>🎬 วิดีโอติว 70 นาที (เสียงบรรยายไทย)</h2><video id="v" controls preload="metadata"></video><div class="note">เล่นต่อเนื่องอัตโนมัติ 8 ตอน · ส่วนที่ 1 สรุปตามที่อาจารย์สอน (Lecture 9–15) ประมาณ 29 นาที · ส่วนที่ 2 ติวสอบ 8 ตอน พร้อมโจทย์ให้คิดและเฉลย · เสียงเป็นเสียงสังเคราะห์</div></div>
+<div class="card"><h2>รายการตอน</h2><div id="l"></div></div></div>
+<div class="card"><h2>📚 เอกสารประกอบ</h2><div class="dl">
+<a href="CRM7002_Final_Study_Set.pptx" download><b>📊 PowerPoint 165 สไลด์</b><small>ส่วนสรุปตามที่อาจารย์สอน 69 สไลด์ + ส่วนติวสอบ 8 ตอน (มีบทพูดใน Notes)</small></a>
+<a href="CRM7002_Cheat_A4_12pages.pdf"><b>📄 Cheat sheet A4 12 หน้า</b><small>สรุปทุกหัวข้อสอบ แม่แบบคำตอบ a–d สูตรคำนวณ</small></a>
+<a href="CRM7002_Cheat_Handwriting_2sheets.pdf"><b>✍️ Cheat sheet ลายมือ 2 แผ่น A4</b><small>แบบจดเข้าห้องสอบ ตัวเล็กแต่อ่านออก</small></a>
+<a href="mock-exam.html"><b>📝 ข้อสอบจำลองเต็มชุด</b><small>5 ข้อ × 20 คะแนน จับเวลา 150 นาที ตรวจคะแนนให้</small></a>
+<a href="final-prep.html"><b>🧭 เตรียมสอบ Final</b><small>หัวข้อสอบและแนวทางทบทวน</small></a>
+<a href="video.html"><b>🎬 วิดีโอสรุป Lecture 9–15 (เวอร์ชันก่อนหน้า)</b><small>6 ตอน เล่นต่ออัตโนมัติ</small></a></div>
+<div class="note">ลำดับแนะนำ: ดูวิดีโอ → ไล่สไลด์ → ทำข้อสอบจำลอง → ทบทวนด้วย cheat sheet</div></div>
+</main>
+<script>
+var P=[["ตอน 1 · 0–9 นาที","L9: Reference architecture, actors/layers, 3 planes, trust boundary"],["ตอน 2 · 9–18 นาที","L9–L10: หลักฐาน/telemetry, resilience, backup, SLA, privacy"],["ตอน 3 · 18–26 นาที","L10–L11: portability, storage, messaging, network, shared responsibility"],["ตอน 4 · 26–35 นาที","L12–L15: ภัยคุกคาม, การเข้ารหัส, least privilege, defense in depth → เริ่มส่วนติวสอบ"],["ตอน 5 · 35–44 นาที","ติว: สถาปัตยกรรมที่ปลอดภัย, Defense in depth, Kubernetes"],["ตอน 6 · 44–53 นาที","ติว: DevSecOps, Monitoring, Incident Response"],["ตอน 7 · 53–62 นาที","ติว: Resilience/DR, เทคโนโลยีใหม่, การคำนวณข้อ c"],["ตอน 8 · 62–71 นาที","ติว: การคำนวณต่อ, เคล็ดลับตอนท้าย"]];
+var v=document.getElementById('v'),l=document.getElementById('l'),c=0;
+P.forEach(function(p,i){var d=document.createElement('div');d.className='it';d.innerHTML='<b>'+p[0]+'</b><small>'+p[1]+'</small>';d.onclick=function(){go(i,true)};l.appendChild(d)});
+function go(i,play){c=i;v.src='study70-'+(i+1)+'.mp4';[].forEach.call(l.children,function(e,k){e.className='it'+(k==i?' on':'')});if(play)v.play()}
+v.addEventListener('ended',function(){if(c<P.length-1)go(c+1,true)});go(0,false);
+</script></body></html>
