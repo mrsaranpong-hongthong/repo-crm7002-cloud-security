@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Admin · ตรวจสอบความปลอดภัยและการเข้าใช้งาน — CRM 7002 site</title>
+<style>
+:root{--bg:#0f172a;--p:#111c33;--l:#1e2b47;--t:#e5edf9;--m:#93a4c3;--b:#38bdf8;--ok:#34d399;--w:#fbbf24;--r:#fb7185;--i:#818cf8}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:#0b1224ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--l);padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}header a{color:var(--b);text-decoration:none;font-weight:600}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px 0}nav button{background:var(--p);color:var(--m);border:1px solid var(--l);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border-color:transparent}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:.1em 0 .4em;font-size:16px}.k{color:var(--m);font-size:13px}.v{font-size:30px;font-weight:800}
+.sc{font-size:56px;font-weight:900}.ok{color:var(--ok)}.w{color:var(--w)}.r{color:var(--r)}.m{color:var(--m)}
+button.b{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.g{background:var(--l);color:var(--t);border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--l);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--m);font-weight:600}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.tag.high{background:#7f1d2d;color:#fecdd3}.tag.med{background:#78510a;color:#fde68a}.tag.low{background:#14405a;color:#bae6fd}.tag.info{background:#1e2b47;color:#cbd5e1}.tag.pass{background:#0b4a36;color:#a7f3d0}
+input[type=password],input[type=text]{background:#0b1224;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:9px 12px;font:inherit;width:100%}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;margin:8px 0}.bars div{flex:1;background:linear-gradient(#38bdf8,#6366f1);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--m)}
+.lab{display:flex;gap:4px}.lab span{flex:1;text-align:center;font-size:10px;color:var(--m)}
+.warn{border-left:4px solid var(--w);background:#2a2208;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hide{display:none}code{background:#0b1224;padding:1px 6px;border-radius:6px;font-size:13px}
+.prog{height:8px;background:var(--l);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--b);width:0}
+@media print{header,nav,button{display:none}body{background:#fff;color:#000}.card{border:1px solid #ccc}}
+</style></head><body>
+<header><h1>🛡️ Admin · ตรวจสอบความปลอดภัยและการเข้าใช้งาน</h1><span class="k" id="site"></span><a id="vs" target="_blank" rel="noopener noreferrer">เปิดเว็บไซต์ ↗</a></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+const REPO='mrsaranpong-hongthong/repo-crm7002-cloud-security';
+const BASE=location.href.replace(/[^\/]*(\?.*|#.*)?$/,'');
+const API='https://api.github.com/repos/'+REPO;
+const ALLOW_HOSTS=['fonts.googleapis.com','fonts.gstatic.com','mrsaranpong-hongthong.github.io','github.com','raw.githubusercontent.com','www.canva.com','canva.com','www.w3.org'];
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(0)+' KB':n+' B';
+let ST=JSON.parse(sessionStorage.getItem('adm-state')||'{}');const save=()=>{try{sessionStorage.setItem('adm-state',JSON.stringify(ST))}catch(e){}};
+let tok=sessionStorage.getItem('adm-tok')||'';
+$('#site').textContent=BASE;$('#vs').href=BASE;
+const TABS=[['ov','ภาพรวม'],['sec','ตรวจความปลอดภัย'],['acc','การเข้าใช้งาน'],['files','ไฟล์และลิงก์'],['log','ประวัติการเปลี่ยนแปลง'],['help','คำแนะนำ']];
+let cur='ov';
+function nav(){$('#nav').innerHTML='';TABS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;nav();draw()};$('#nav').append(b)})}
+async function gh(path,auth){const h={'Accept':'application/vnd.github+json'};if(auth&&tok)h.Authorization='Bearer '+tok;const r=await fetch(API+path,{headers:h});if(!r.ok){const e=new Error('GitHub API '+r.status);e.status=r.status;throw e}return r.json()}
+/* ---------- scan ---------- */
+const SENS_NAME=/(^|\/)(\.env|id_rsa|id_ed25519|.*\.pem|.*\.key|.*\.p12|.*\.pfx|.*\.sql|.*\.bak|.*\.log|.*dump.*|.*prep4sure.*|.*surepass.*|credentials.*|secrets?\..*)$/i;
+const SECRET_RX=[['AWS Access Key',/AKIA[0-9A-Z]{16}/],['GitHub token',/gh[pousr]_[A-Za-z0-9]{30,}/],['Private key block',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],['Slack token',/xox[baprs]-[A-Za-z0-9-]{10,}/],['Google API key',/AIza[0-9A-Za-z_\-]{35}/],['Hard-coded secret',/(?:password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'][A-Za-z0-9_\-\/+=]{12,}["']/i]];
+async function pool(items,n,fn,prog){let i=0,d=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;try{await fn(items[k],k)}catch(e){}d++;if(prog)prog(d,items.length)}}))}
+async function runScan(setP){
+ const F=[];const add=(sev,file,msg,fix)=>F.push({sev,file,msg,fix:fix||''});
+ setP(2,'อ่านรายชื่อไฟล์จาก GitHub…');
+ let tree;try{tree=await gh('/git/trees/main?recursive=1')}catch(e){add('info','-','อ่านรายชื่อไฟล์จาก GitHub API ไม่ได้ ('+e.message+') อาจเกินโควตา 60 ครั้ง/ชม. ให้ลองใหม่ภายหลังหรือใส่ token ในแท็บการเข้าใช้งาน');tree={tree:[]}}
+ const files=(tree.tree||[]).filter(x=>x.type==='blob');
+ files.forEach(f=>{if(SENS_NAME.test(f.path))add('high',f.path,'ชื่อไฟล์เข้าข่ายข้อมูลอ่อนไหว/ไฟล์ลิขสิทธิ์ ที่ไม่ควรเปิดสาธารณะ','ลบออกจาก repo และตรวจ git history')
+  if(/\.(pdf|zip|rar|7z|docx|xlsx)$/i.test(f.path))add('med',f.path,'ไฟล์เอกสาร/ไฟล์บีบอัดเปิดดาวน์โหลดได้ทุกคน ตรวจว่ามีสิทธิ์เผยแพร่และไม่มีข้อมูลส่วนตัว','ถ้าไม่จำเป็นให้ลบ');
+  if(f.size>25*1048576)add('low',f.path,'ไฟล์ใหญ่ '+fmt(f.size)+' (GitHub จำกัดไฟล์ละ 100 MB, เว็บรวม ≈1 GB)','')});
+ const texts=files.filter(f=>/\.(html?|js|json|css|md|txt|svg|xml)$/i.test(f.path)&&f.size<1500000);
+ const hosts={},pages=[],links=new Map();
+ let hdr={};
+ try{const r=await fetch(location.pathname,{cache:'no-store'});r.headers.forEach((v,k)=>hdr[k]=v)}catch(e){}
+ await pool(texts,6,async f=>{
+  const r=await fetch(BASE+f.path+'?'+Date.now(),{cache:'no-store'});if(!r.ok){add('med',f.path,'เปิดไฟล์จากเว็บจริงไม่ได้ (HTTP '+r.status+')');return}
+  const t=await r.text();const isH=/\.html?$/i.test(f.path);
+  SECRET_RX.forEach(([n,rx])=>{if(rx.test(t))add(n==='Hard-coded secret'?'med':'high',f.path,'พบรูปแบบ '+n+' ในโค้ด','ลบ/หมุนคีย์ทันที แล้วย้ายไปเก็บฝั่งเซิร์ฟเวอร์')});
+  const em=t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g);if(em&&isH)add('low',f.path,'มีอีเมลในหน้าเว็บ ('+[...new Set(em)].slice(0,3).join(', ')+') เสี่ยงสแปม','');
+  (t.match(/https?:\/\/[A-Za-z0-9.-]+/g)||[]).forEach(u=>{const h=u.replace(/^https?:\/\//,'').toLowerCase();hosts[h]=hosts[h]||new Set();hosts[h].add(f.path);if(u.startsWith('http://')&&!/w3\.org|localhost|127\.0\.0\.1|schema/.test(u))add('med',f.path,'ลิงก์/ทรัพยากรแบบ http (ไม่เข้ารหัส): '+u,'เปลี่ยนเป็น https')});
+  if(isH){pages.push(f.path);
+   const hasCsp=/http-equiv=["']content-security-policy/i.test(t);
+   if(!hasCsp)F.push({sev:'info',file:f.path,msg:'_csp',fix:''});
+   if(/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(/.test(t))add('low',f.path,'ใช้ eval/new Function/document.write (เสี่ยง XSS ถ้ารับข้อมูลภายนอก)','');
+   const tb=(t.match(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)||[]).filter(a=>!/noopener|noreferrer/i.test(a));if(tb.length)add('low',f.path,'ลิงก์ target=_blank ไม่มี rel="noopener" จำนวน '+tb.length,'เติม rel="noopener noreferrer"');
+   const sriMiss=(t.match(/<script\b[^>]*src=["']https?:\/\/[^"']+["'][^>]*>/gi)||[]).filter(s=>!/integrity=/i.test(s));if(sriMiss.length)add('med',f.path,'โหลดสคริปต์จากภายนอกโดยไม่มี Subresource Integrity ('+sriMiss.length+')','เติม integrity+crossorigin หรือโฮสต์เอง');
+   if(/<form\b[^>]*action=["']https?:/i.test(t))add('med',f.path,'มีฟอร์มส่งข้อมูลไปเว็บภายนอก','ตรวจปลายทางให้แน่ใจ');
+   const dp=new DOMParser().parseFromString(t,'text/html');
+   dp.querySelectorAll('a[href],link[href],script[src],img[src],source[src],video[src],iframe[src]').forEach(el=>{const u=el.getAttribute('href')||el.getAttribute('src');if(!u||/^(#|mailto:|tel:|javascript:|data:)/i.test(u))return;let a;try{a=new URL(u,BASE+f.path)}catch(e){return}if(a.origin!==location.origin)return;a.hash='';const k=a.pathname;if(!links.has(k))links.set(k,new Set());links.get(k).add(f.path)});
+  }},(d,n)=>setP(5+d/n*55,'สแกนไฟล์ '+d+'/'+n));
+ setP(62,'ตรวจลิงก์ภายใน…');
+ const broken=[];const lk=[...links.entries()];
+ await pool(lk,8,async([p,src])=>{let r;try{r=await fetch(p,{method:'HEAD',cache:'no-store'})}catch(e){r={ok:false,status:0}}if(!r.ok&&r.status!==405){broken.push({p,src:[...src]});}},(d,n)=>setP(62+d/n*30,'ตรวจลิงก์ '+d+'/'+n));
+ broken.forEach(b=>add('med',b.src[0],'ลิงก์เสีย '+b.p+(b.src.length>1?' (+อีก '+(b.src.length-1)+' หน้า)':''),'แก้ลิงก์หรือเพิ่มไฟล์'));
+ /* headers */
+ const hv=(k)=>hdr[k]||'';
+ const needH=[['strict-transport-security','HSTS (บังคับ HTTPS)','med'],['x-content-type-options','X-Content-Type-Options','low'],['content-security-policy','Content-Security-Policy (header)','low'],['x-frame-options','X-Frame-Options / frame-ancestors (กัน clickjacking)','low'],['referrer-policy','Referrer-Policy','low'],['permissions-policy','Permissions-Policy','low']];
+ const hres=needH.map(([k,n,s])=>({k,n,s,v:hv(k)}));
+ hres.filter(x=>!x.v).forEach(x=>add(x.s==='med'?'med':'low','(HTTP header)','ไม่พบ '+x.n,x.k==='strict-transport-security'?'เปิด Enforce HTTPS ใน Settings → Pages':'GitHub Pages ตั้ง header เองไม่ได้ แก้ได้โดยใส่ meta tag หรือวางหน้า Cloudflare'));
+ if(location.protocol!=='https:')add('high','(เว็บ)','เว็บไม่ได้เปิดผ่าน HTTPS','เปิด Enforce HTTPS');
+ /* CSP meta merge */
+ const noCsp=F.filter(f=>f.msg==='_csp');F.splice(0,F.length,...F.filter(f=>f.msg!=='_csp'));
+ if(noCsp.length)add('low','หน้า HTML '+noCsp.length+'/'+pages.length+' หน้า','ไม่มี Content-Security-Policy meta tag เพื่อจำกัดแหล่งสคริปต์','เติม <meta http-equiv="Content-Security-Policy"> (ต้องไล่ทดสอบก่อน เพราะบางหน้าใช้ inline script)');
+ const ext=Object.entries(hosts).filter(([h])=>!ALLOW_HOSTS.some(a=>h===a||h.endsWith('.'+a)));
+ ext.forEach(([h,s])=>add('info',[...s][0],'เรียกโดเมนภายนอก '+h+' ('+s.size+' ไฟล์) ตรวจว่าตั้งใจใช้'));
+ /* repo */
+ let repo=null;try{repo=await gh('')}catch(e){}
+ if(repo){if(!repo.private)add('info','repo','repo เป็น Public: ทุกไฟล์และประวัติ commit ทุกคนเปิดอ่านได้ ห้ามใส่ข้อมูลลับ');
+  if(repo.has_issues&&repo.open_issues_count>0)add('info','repo','มี issue/PR เปิดอยู่ '+repo.open_issues_count)}
+ setP(100,'เสร็จสิ้น');
+ const cnt=s=>F.filter(f=>f.sev===s).length;
+ const score=Math.max(0,100-cnt('high')*20-cnt('med')*6-cnt('low')*1.5);
+ return{time:new Date().toISOString(),F,score:Math.round(score),files,pages,hosts:Object.fromEntries(Object.entries(hosts).map(([h,s])=>[h,[...s]])),broken,hres,repo,linkCount:lk.length};
+}
+/* ---------- views ---------- */
+function sevTag(s){return '<span class="tag '+s+'">'+({high:'สูง',med:'กลาง',low:'ต่ำ',info:'ข้อมูล'}[s])+'</span>'}
+function ov(){const s=ST.scan;let h='<div class="card"><div class="row"><div style="flex:1"><h3>ภาพรวมเว็บไซต์</h3><div class="k">ตรวจจากเว็บจริง ณ เวลาที่กดสแกน ไม่ใช่ log จากเซิร์ฟเวอร์</div></div><button class="b" id="go">▶ สแกนความปลอดภัยทั้งเว็บ</button></div><div class="prog" style="margin-top:10px"><i id="pg"></i></div><div class="k" id="pt"></div></div>';
+ if(!s)return h+'<div class="card k">ยังไม่เคยสแกนในเซสชันนี้ กดปุ่มด้านบนเพื่อเริ่ม (ใช้เวลาประมาณ 10–40 วินาที)</div>';
+ const c=x=>s.F.filter(f=>f.sev===x).length;const col=s.score>=85?'ok':s.score>=65?'w':'r';
+ h+='<div class="grid"><div class="card"><div class="k">คะแนนความปลอดภัย</div><div class="sc '+col+'">'+s.score+'</div><div class="k">เต็ม 100 · สแกนเมื่อ '+new Date(s.time).toLocaleString('th-TH')+'</div></div>'+
+ '<div class="card"><div class="k">ข้อค้นพบ</div><div class="v"><span class="r">'+c('high')+'</span> / <span class="w">'+c('med')+'</span> / <span class="m">'+c('low')+'</span></div><div class="k">สูง / กลาง / ต่ำ (+ข้อมูล '+c('info')+')</div></div>'+
+ '<div class="card"><div class="k">ไฟล์ทั้งหมด</div><div class="v">'+s.files.length+'</div><div class="k">รวม '+fmt(s.files.reduce((a,f)=>a+(f.size||0),0))+' · หน้า HTML '+s.pages.length+'</div></div>'+
+ '<div class="card"><div class="k">ลิงก์ภายในที่ตรวจ</div><div class="v">'+s.linkCount+'</div><div class="k">ลิงก์เสีย <b class="'+(s.broken.length?'r':'ok')+'">'+s.broken.length+'</b></div></div></div>';
+ const top=s.F.filter(f=>f.sev==='high'||f.sev==='med').slice(0,8);
+ h+='<div class="card"><h3>เรื่องที่ควรจัดการก่อน</h3>'+(top.length?'<table>'+top.map(f=>'<tr><td>'+sevTag(f.sev)+'</td><td>'+esc(f.msg)+'<div class="k">'+esc(f.file)+(f.fix?' · แนะนำ: '+esc(f.fix):'')+'</div></td></tr>').join('')+'</table>':'<span class="ok">✔ ไม่พบเรื่องระดับกลาง/สูง</span>')+'</div>';
+ return h}
+function sec(){const s=ST.scan;if(!s)return '<div class="card">กดสแกนที่แท็บ "ภาพรวม" ก่อน</div>';
+ let h='<div class="card"><h3>HTTP security headers (อ่านจากหน้านี้จริง)</h3><table><tr><th>Header</th><th>สถานะ</th><th>ค่า</th></tr>'+s.hres.map(x=>'<tr><td>'+esc(x.n)+'</td><td>'+(x.v?'<span class="tag pass">มี</span>':'<span class="tag '+x.s+'">ไม่มี</span>')+'</td><td class="k">'+esc(x.v.slice(0,120))+'</td></tr>').join('')+'</table><div class="k">GitHub Pages ไม่ให้ตั้ง custom header เอง หากต้องการ CSP/X-Frame-Options จริง ต้องวางหน้า Cloudflare/Netlify หรือใช้ meta tag</div></div>';
+ h+='<div class="card"><h3>ข้อค้นพบทั้งหมด ('+s.F.length+')</h3>'+(s.F.length?'<table><tr><th>ระดับ</th><th>ไฟล์</th><th>รายละเอียด</th><th>แนะนำ</th></tr>'+['high','med','low','info'].flatMap(v=>s.F.filter(f=>f.sev===v)).map(f=>'<tr><td>'+sevTag(f.sev)+'</td><td><code>'+esc(f.file)+'</code></td><td>'+esc(f.msg)+'</td><td class="k">'+esc(f.fix)+'</td></tr>').join('')+'</table>':'<span class="ok">ไม่พบข้อค้นพบ</span>')+'</div>';
+ h+='<div class="card"><h3>โดเมนภายนอกที่หน้าเว็บเรียกใช้</h3><table><tr><th>โดเมน</th><th>ไฟล์</th><th>สถานะ</th></tr>'+Object.entries(s.hosts).sort().map(([d,f])=>{const ok=ALLOW_HOSTS.some(a=>d===a||d.endsWith('.'+a));return '<tr><td><code>'+esc(d)+'</code></td><td class="k">'+f.length+' ไฟล์ · '+esc(f[0])+'</td><td>'+(ok?'<span class="tag pass">ในรายการอนุญาต</span>':'<span class="tag med">ตรวจสอบ</span>')+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="card"><div class="row"><button class="g" id="exp">⬇ ส่งออกรายงาน JSON</button><button class="g" onclick="print()">🖨 พิมพ์/บันทึก PDF</button></div></div>';return h}
+function barChart(rows,key){const mx=Math.max(1,...rows.map(r=>r[key]));return '<div class="bars">'+rows.map(r=>'<div style="height:'+Math.round(r[key]/mx*100)+'%" title="'+r.timestamp.slice(0,10)+': '+r[key]+'"><span>'+r[key]+'</span></div>').join('')+'</div><div class="lab">'+rows.map(r=>'<span>'+r.timestamp.slice(5,10)+'</span>').join('')+'</div>'}
+function acc(){let h='<div class="card"><h3>ข้อมูลการเข้าใช้งานจริง (GitHub Traffic)</h3><p class="k">เว็บแบบ static ไม่มี log ฝั่งเซิร์ฟเวอร์ ข้อมูลผู้เข้าชมที่เชื่อถือได้ต้องอ่านจาก GitHub Traffic API ซึ่งต้องใช้ token ของเจ้าของ repo (เห็นย้อนหลังแค่ 14 วัน และนับการเข้า repo ที่หน้า GitHub ไม่ใช่ทุกการเปิดหน้าเว็บ Pages)</p>';
+ h+='<div class="warn">สร้าง Fine-grained token (Repository: เฉพาะ repo นี้ · Permission: Administration = Read, Metadata = Read) ตั้งวันหมดอายุสั้น ๆ ระบบนี้เก็บ token ใน sessionStorage ของแท็บนี้เท่านั้น ปิดแท็บแล้วหาย และไม่ส่งไปที่ใดนอกจาก api.github.com</div>';
+ h+='<div class="row"><input type="password" id="tk" placeholder="วาง GitHub token ที่นี่ (ไม่บังคับ)" style="flex:1;min-width:240px" value="'+(tok?'••••••••••••':'')+'"><button class="b" id="ld">โหลดข้อมูลผู้เข้าชม</button><button class="g" id="fg">ลืม token</button></div><div class="k" id="am"></div></div><div id="traf"></div>';
+ const hist=JSON.parse(localStorage.getItem('adm-snap')||'[]');
+ h+='<div class="card"><h3>บันทึกย้อนหลังในเครื่องนี้ ('+hist.length+' ครั้ง)</h3><div class="k">กด "บันทึก snapshot" หลังโหลดข้อมูล เพื่อสะสมเกิน 14 วัน ข้อมูลเก็บใน localStorage ของเบราว์เซอร์นี้</div>'+(hist.length?'<table><tr><th>เวลา</th><th>Views 14 วัน</th><th>Unique</th><th>Clones</th></tr>'+hist.slice(-10).reverse().map(x=>'<tr><td>'+new Date(x.t).toLocaleString('th-TH')+'</td><td>'+x.v+'</td><td>'+x.u+'</td><td>'+x.c+'</td></tr>').join('')+'</table>':'')+'<div class="row" style="margin-top:8px"><button class="g" id="sn">💾 บันทึก snapshot</button><button class="g" id="ex2">⬇ ส่งออก CSV</button></div></div>';
+ h+='<div class="card"><h3>สิ่งที่ตรวจไม่ได้จากหน้านี้</h3><ul class="k"><li>IP, ประเทศ, อุปกรณ์ของผู้เข้าชม และ log การโจมตี (GitHub Pages ไม่เปิดให้เจ้าของ)</li><li>ถ้าต้องการนับผู้เข้าชมทุกหน้า แนะนำเปิดบริการ analytics แบบไม่ใช้ cookie เช่น GoatCounter หรือ Cloudflare Web Analytics แล้วฝัง script บรรทัดเดียว (ต้องสร้างบัญชีโดยเจ้าของ)</li></ul></div>';return h}
+async function loadTraffic(){const el=$('#traf'),am=$('#am');
+ const t=$('#tk').value.trim();if(t&&!/^•+$/.test(t)){tok=t;sessionStorage.setItem('adm-tok',tok)}
+ if(!tok){am.textContent='ต้องใส่ token ก่อน';return}
+ el.innerHTML='<div class="card k">กำลังโหลด…</div>';
+ try{const [v,c,r,p]=await Promise.all(['/traffic/views','/traffic/clones','/traffic/popular/referrers','/traffic/popular/paths'].map(x=>gh(x,true)));
+  window.__tr={v,c};
+  el.innerHTML='<div class="grid"><div class="card"><div class="k">Views (14 วัน)</div><div class="v">'+v.count+'</div><div class="k">Unique '+v.uniques+'</div></div><div class="card"><div class="k">Clones (14 วัน)</div><div class="v">'+c.count+'</div><div class="k">Unique '+c.uniques+'</div></div></div>'+
+  '<div class="card"><h3>Views รายวัน</h3>'+(v.views.length?barChart(v.views,'count'):'<span class="k">ไม่มีข้อมูล</span>')+'</div>'+
+  '<div class="grid"><div class="card"><h3>แหล่งที่มา (Referrers)</h3>'+(r.length?'<table>'+r.map(x=>'<tr><td>'+esc(x.referrer)+'</td><td>'+x.count+'</td><td class="k">'+x.uniques+' unique</td></tr>').join('')+'</table>':'<span class="k">ไม่มี</span>')+'</div><div class="card"><h3>หน้ายอดนิยม</h3>'+(p.length?'<table>'+p.map(x=>'<tr><td><code>'+esc(x.path)+'</code></td><td>'+x.count+'</td><td class="k">'+x.uniques+' unique</td></tr>').join('')+'</table>':'<span class="k">ไม่มี</span>')+'</div></div>';
+  am.textContent='โหลดสำเร็จ';
+ }catch(e){el.innerHTML='';am.innerHTML='<span class="r">โหลดไม่สำเร็จ: '+esc(e.message)+'</span> '+(e.status===403||e.status===404?'— token ไม่มีสิทธิ์อ่าน Traffic (ต้อง Administration: Read) หรือไม่ใช่เจ้าของ repo':e.status===401?'— token ไม่ถูกต้องหรือหมดอายุ':'')}}
+async function files(){const s=ST.scan;if(!s)return '<div class="card">กดสแกนที่แท็บ "ภาพรวม" ก่อน</div>';
+ const by={};s.files.forEach(f=>{const e=(f.path.match(/\.([a-z0-9]+)$/i)||['','(none)'])[1].toLowerCase();by[e]=by[e]||{n:0,s:0};by[e].n++;by[e].s+=f.size||0});
+ return '<div class="card"><h3>ชนิดไฟล์</h3><table><tr><th>นามสกุล</th><th>จำนวน</th><th>ขนาดรวม</th></tr>'+Object.entries(by).sort((a,b)=>b[1].s-a[1].s).map(([e,x])=>'<tr><td>.'+esc(e)+'</td><td>'+x.n+'</td><td>'+fmt(x.s)+'</td></tr>').join('')+'</table></div>'+
+ '<div class="card"><h3>ไฟล์ที่เผยแพร่ ('+s.files.length+')</h3><table><tr><th>พาธ</th><th>ขนาด</th></tr>'+s.files.sort((a,b)=>(b.size||0)-(a.size||0)).map(f=>'<tr><td><a style="color:var(--b)" href="'+esc(BASE+f.path)+'" target="_blank" rel="noopener noreferrer">'+esc(f.path)+'</a></td><td>'+fmt(f.size||0)+'</td></tr>').join('')+'</table></div>'+
+ '<div class="card"><h3>ลิงก์ภายในเสีย ('+s.broken.length+')</h3>'+(s.broken.length?'<table>'+s.broken.map(b=>'<tr><td><code>'+esc(b.p)+'</code></td><td class="k">จาก '+esc(b.src.join(', '))+'</td></tr>').join('')+'</table>':'<span class="ok">✔ ไม่พบลิงก์เสีย</span>')+'</div>'}
+async function log(){let h='<div class="card"><h3>Commit ล่าสุด (ใครแก้อะไรเมื่อไร)</h3><div id="cm" class="k">กำลังโหลด…</div></div><div class="card"><h3>การ deploy ล่าสุด</h3><div id="dp" class="k">กำลังโหลด…</div></div><div class="card"><h3>ผู้ร่วมพัฒนา</h3><div id="ct" class="k">กำลังโหลด…</div></div>';
+ setTimeout(async()=>{try{const c=await gh('/commits?per_page=20');$('#cm').innerHTML='<table><tr><th>เวลา</th><th>ผู้ทำ</th><th>ข้อความ</th><th>SHA</th></tr>'+c.map(x=>'<tr><td>'+new Date(x.commit.author.date).toLocaleString('th-TH')+'</td><td>'+esc(x.commit.author.name)+'</td><td>'+esc(x.commit.message.split('\n')[0])+'</td><td><code>'+x.sha.slice(0,7)+'</code></td></tr>').join('')+'</table>';
+  const authors=[...new Set(c.map(x=>x.commit.author.name))];if(authors.length>1)$('#cm').insertAdjacentHTML('afterbegin','<div class="warn">พบผู้ commit มากกว่า 1 ราย: '+esc(authors.join(', '))+' ตรวจว่าเป็นคนที่คุณรู้จัก</div>')}catch(e){$('#cm').textContent='โหลดไม่ได้: '+e.message}
+  try{const d=await gh('/deployments?per_page=8');$('#dp').innerHTML=d.length?'<table><tr><th>เวลา</th><th>Environment</th><th>ผู้สั่ง</th></tr>'+d.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString('th-TH')+'</td><td>'+esc(x.environment)+'</td><td>'+esc(x.creator&&x.creator.login||'-')+'</td></tr>').join('')+'</table>':'ไม่มีข้อมูล'}catch(e){$('#dp').textContent='โหลดไม่ได้: '+e.message}
+  try{const t=await gh('/contributors');$('#ct').innerHTML=t.map(x=>esc(x.login)+' ('+x.contributions+' commits)').join(' · ')}catch(e){$('#ct').textContent='โหลดไม่ได้: '+e.message}},0);return h}
+function help(){return '<div class="card"><h3>ข้อควรรู้เรื่องความปลอดภัยของหน้านี้</h3><ul><li><b>หน้า admin นี้ไม่ได้ถูกล็อกด้วยรหัสผ่าน</b> เพราะเว็บ static ซ่อนรหัสผ่านฝั่งผู้ใช้ไม่ได้จริง ใครรู้ลิงก์ก็เปิดได้ แต่เห็นเฉพาะข้อมูลที่เป็นสาธารณะอยู่แล้ว ส่วนข้อมูลผู้เข้าชมจะแสดงเมื่อมี token ของเจ้าของเท่านั้น</li><li>หน้านี้ตั้ง <code>noindex</code> ไม่ให้ค้นหาเจอ และไม่มีลิงก์จากหน้า Homepage</li><li>ถ้าต้องการล็อกจริง ให้ย้ายไปบริการที่มี login เช่น Cloudflare Access (ฟรีสำหรับผู้ใช้ไม่เกิน 50 คน) หรือทำ repo แยกแบบ private</li><li>ห้ามใส่ token ของผู้อื่น และควรตั้งวันหมดอายุ token ไม่เกิน 7 วัน</li></ul></div>'+
+ '<div class="card"><h3>เกณฑ์การให้คะแนน</h3><div class="k">เริ่ม 100 · ระดับสูง −20 ต่อข้อ · กลาง −6 · ต่ำ −1.5 · ข้อมูล 0 คะแนนเป็นเพียงตัวชี้วัดเบื้องต้นจากกฎอัตโนมัติ ไม่ใช่การรับรองความปลอดภัย</div></div>'+
+ '<div class="card"><h3>สิ่งที่ระบบสแกนตรวจ</h3><ul class="k"><li>ไฟล์ชื่อเสี่ยง (.env, .pem, dump, prep4sure ฯลฯ) และไฟล์เอกสาร/บีบอัดที่เผยแพร่</li><li>รูปแบบ secret ในโค้ด (AWS key, GitHub token, private key, API key ฯลฯ)</li><li>ลิงก์ http, สคริปต์ภายนอกไม่มี SRI, target=_blank ไม่มี noopener, eval/document.write, ฟอร์มส่งออกนอกเว็บ</li><li>ลิงก์ภายในเสีย (HEAD ทุกลิงก์)</li><li>HTTP security headers และ CSP meta</li><li>โดเมนภายนอกที่หน้าเว็บเรียกใช้</li></ul></div>'}
+async function draw(){const m=$('#m');m.innerHTML='';
+ const html=await ({ov,sec,acc,files,log,help}[cur])();m.innerHTML=html;bind()}
+function bind(){
+ if($('#go'))$('#go').onclick=async()=>{$('#go').disabled=true;try{ST.scan=await runScan((p,t)=>{$('#pg').style.width=p+'%';$('#pt').textContent=t});save();draw()}catch(e){$('#pt').textContent='สแกนไม่สำเร็จ: '+e.message;$('#go').disabled=false}};
+ if($('#ld'))$('#ld').onclick=loadTraffic;
+ if($('#fg'))$('#fg').onclick=()=>{tok='';sessionStorage.removeItem('adm-tok');$('#tk').value='';$('#am').textContent='ลบ token ออกจากแท็บนี้แล้ว'};
+ if($('#sn'))$('#sn').onclick=()=>{if(!window.__tr){$('#am').textContent='โหลดข้อมูลก่อนจึงบันทึกได้';return}const h=JSON.parse(localStorage.getItem('adm-snap')||'[]');h.push({t:Date.now(),v:__tr.v.count,u:__tr.v.uniques,c:__tr.c.count});localStorage.setItem('adm-snap',JSON.stringify(h));draw()};
+ if($('#ex2'))$('#ex2').onclick=()=>dl('snapshots.csv','time,views,unique_views,clones\n'+JSON.parse(localStorage.getItem('adm-snap')||'[]').map(x=>new Date(x.t).toISOString()+','+x.v+','+x.u+','+x.c).join('\n'),'text/csv');
+ if($('#exp'))$('#exp').onclick=()=>dl('security-report-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(ST.scan,null,2),'application/json');
+}
+function dl(n,t,ty){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
+nav();draw();
+</script></body></html>
