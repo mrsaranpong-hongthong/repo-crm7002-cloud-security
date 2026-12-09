@@ -10,6 +10,7 @@ h2{margin:0 0 10px;font-size:18px}.note{font-size:14px;color:#475569;margin-top:
 <main>
 <div class="grid"><div class="card"><h2>🎬 วิดีโอติว 70 นาที (เสียงบรรยายไทย)</h2><video id="v" controls preload="metadata"></video><div class="note">เล่นต่อเนื่องอัตโนมัติ 8 ตอน · ส่วนที่ 1 สรุปตามที่อาจารย์สอน (Lecture 9–15) ประมาณ 29 นาที · ส่วนที่ 2 ติวสอบ 8 ตอน พร้อมโจทย์ให้คิดและเฉลย · เสียงเป็นเสียงสังเคราะห์</div></div>
 <div class="card"><h2>รายการตอน</h2><div id="l"></div></div></div>
+<div class="grid"><div class="card"><h2>🎥 วิดีโอติวฉบับเต็ม 96 นาที (7002_Final_Tutor_TH)</h2><video id="v2" controls preload="metadata"></video><div class="note">13 ตอน เล่นต่อเนื่องอัตโนมัติ · สไลด์ 127 หน้า บทที่ 1–14 ตามหัวข้อสอบ · ไฟล์ถูกบีบให้เล็กลงเพื่อขึ้นเว็บ ภาพอาจหยาบกว่าต้นฉบับ</div></div><div class="card"><h2>รายการตอน (ฉบับเต็ม)</h2><div id="l2" style="max-height:420px;overflow:auto"></div></div></div>
 <div class="card"><h2>📚 เอกสารประกอบ</h2><div class="dl">
 <a href="CRM7002_Final_Study_Set.pptx" download><b>📊 PowerPoint 165 สไลด์</b><small>ส่วนสรุปตามที่อาจารย์สอน 69 สไลด์ + ส่วนติวสอบ 8 ตอน (มีบทพูดใน Notes)</small></a>
 <a href="CRM7002_Cheat_A4_12pages.pdf"><b>📄 Cheat sheet A4 12 หน้า</b><small>สรุปทุกหัวข้อสอบ แม่แบบคำตอบ a–d สูตรคำนวณ</small></a>
@@ -25,4 +26,8 @@ var v=document.getElementById('v'),l=document.getElementById('l'),c=0;
 P.forEach(function(p,i){var d=document.createElement('div');d.className='it';d.innerHTML='<b>'+p[0]+'</b><small>'+p[1]+'</small>';d.onclick=function(){go(i,true)};l.appendChild(d)});
 function go(i,play){c=i;v.src='study70-'+(i+1)+'.mp4';[].forEach.call(l.children,function(e,k){e.className='it'+(k==i?' on':'')});if(play)v.play()}
 v.addEventListener('ended',function(){if(c<P.length-1)go(c+1,true)});go(0,false);
+var D=[450,450,450,450,450,450,450,450,450,450,450,450,450];var v2=document.getElementById('v2'),l2=document.getElementById('l2'),c2=0;
+for(var i=0;i<13;i++)(function(i){var d=document.createElement('div');d.className='it';var a=i*7.5,b=(i+1)*7.5;d.innerHTML='<b>ตอน '+(i+1)+'</b><small>ประมาณนาทีที่ '+Math.round(a)+'–'+Math.min(96,Math.round(b))+'</small>';d.onclick=function(){go2(i,true)};l2.appendChild(d)})(i);
+function go2(i,p){c2=i;v2.src='tutor-th-'+(i+1)+'.mp4';[].forEach.call(l2.children,function(e,k){e.className='it'+(k==i?' on':'')});if(p)v2.play()}
+v2.addEventListener('ended',function(){if(c2<12)go2(c2+1,true)});go2(0,false);
 </script></body></html>
